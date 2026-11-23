@@ -211,9 +211,27 @@ img.site-logo {
     display: none;
 }
 
-/* Background wrapper style for search sections */
-.pokemonSearch {
-    background-color: antiquewhite;
+/* search dropdown sytle */
+.resultsContainer {
+    background: rgb(220, 220, 220);
+    border: 1px solid #ccc;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+
+}
+.resultsContainer li {
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+}
+.resultsContainer li div{
+    display: flex;
+    align-items: center;
+}
+.resultsContainer li:hover {
+    background-color: rgb(134, 132, 129);
 }
 
 /* Layout for search result items */
@@ -425,15 +443,20 @@ img.site-logo {
 }
 
 /* overlay images in battle.html */
-.entry {
+.entry, .ActiveSpriteA, .ActiveSpriteE {
     display: grid;
 }
 .activeEntry {
     display: grid;
     outline :3px solid #ff2c2c;
 }
-.entry img, .activeEntry img {
+.entry img, .activeEntry img, .ActiveSpriteA img, .ActiveSpriteE img {
     grid-area: overlay;
+}
+
+#activePokemon, #activePokemonHighlight {
+    width: 200px;
+    height: 200px;
 }
 
 /* Container wrapper for the user's selected Pokémon team list */
@@ -444,19 +467,13 @@ img.site-logo {
     align-items: center;
     list-style-type: none;
     flex-wrap: wrap;
-
-}
-
-/* Flex item rules for individual team list entries */
-.teamContainer li, .enemyTeamContainer li {
-    display: flex;
+    display: inline-flex;
     border: 2px solid #222;
-    flex-direction: column;
-    
+
 }
 
 /* Pokeball button style inside team slots */
-.teamContainer li button, .enemyTeamContainer li button{
+.teamContainer button, .enemyTeamContainer button{
     display: inline-flex;
     height: 50px;   
     width:  50px;
@@ -469,13 +486,13 @@ img.site-logo {
     list-style-type: none;
 }
 
-.teamContainer li button.open, .enemyTeamContainer li button.open {
+.teamContainer button.highlighted, .enemyTeamContainer button.highlighted {
     border: unset;
     border: 3px solid rgb(178, 52, 52);
 }
 
 /* Image scaling inside team Pokeball buttons */
-.teamContainer li button img {
+.teamContainer button img {
     width: 50px;
     height: 50px;
     object-fit: cover;
@@ -485,17 +502,10 @@ img.site-logo {
 }
 
 #editBox, #enemyEditBox {
-    display: none;
     height: 300px;
     background: rgb(220, 220, 220);
 }
 
-#editBox.open, #enemyEditBox.open{
-    display: unset;
-    display: flex;
-    border: 3px solid #222;
-    flex-direction: column;
-}
 
 #statsContainer {
     display: flex

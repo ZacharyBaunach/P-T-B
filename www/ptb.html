@@ -88,29 +88,17 @@
 
                 <!-- Team slots: each button opens the popup (popovertarget) -->
                 <!-- Slots -->
-                <li class="entry", id="lst1">
-                    <button id="pokeEntry1", popovertarget="pokemonPopup"></button>
-                </li>
+                <button id="pokeEntry1", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry1)"></button>
 
-                <li class="entry", id="lst2">
-                    <button id="pokeEntry2", popovertarget="pokemonPopup"></button>
-                </li>
+                <button id="pokeEntry2", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry2)"></button>
 
-                <li class="entry", id="lst3">
-                    <button id="pokeEntry3", popovertarget="pokemonPopup"></button>
-                </li>
+                <button id="pokeEntry3", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry3)"></button>
 
-                <li class="entry", id="lst4">
-                    <button id="pokeEntry4", popovertarget="pokemonPopup"></button>
-                </li>
+                <button id="pokeEntry4", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry4)"></button>
 
-                <li class="entry", id="lst5">
-                    <button id="pokeEntry5", popovertarget="pokemonPopup"></button>
-                </li>
+                <button id="pokeEntry5", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry5)"></button>
 
-                <li class="entry", id="lst6">
-                    <button id="pokeEntry6", popovertarget="pokemonPopup"></button>
-                </li>
+                <button id="pokeEntry6", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry6)"></button>
             </ul>
 
             <p>Enemy Team:</p>
@@ -119,29 +107,17 @@
 
                 <!-- Team slots: each button opens the popup (popovertarget) -->
                 <!-- Slots -->
-                <li class="entry", id="Elst1">
-                    <button id="enemyPokeEntry1", popovertarget="enemyPokemonPopup"></button>
-                </li>
+                <button id="enemypokeEntry1", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry1)"></button>
 
-                <li class="entry", id="Elst2">
-                    <button id="enemyPokeEntry2", popovertarget="enemyPokemonPopup"></button>
-                </li>
+                <button id="enemypokeEntry2", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry2)"></button>
 
-                <li class="entry", id="Elst3">
-                    <button id="enemyPokeEntry3", popovertarget="enemyPokemonPopup"></button>
-                </li>
+                <button id="enemypokeEntry3", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry3)"></button>
 
-                <li class="entry", id="Elst4">
-                    <button id="enemyPokeEntry4", popovertarget="enemyPokemonPopup"></button>
-                </li>
+                <button id="enemypokeEntry4", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry4)"></button>
 
-                <li class="entry", id="Elst5">
-                    <button id="enemyPokeEntry5", popovertarget="enemyPokemonPopup"></button>
-                </li>
+                <button id="enemypokeEntry5", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry5)"></button>
 
-                <li class="entry", id="Elst6">
-                    <button id="enemyPokeEntry6", popovertarget="enemyPokemonPopup"></button>
-                </li>
+                <button id="enemypokeEntry6", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry6)"></button>
             </ul>
         </div>
 
@@ -150,19 +126,25 @@
         <!-- Popover modal dialog used for searching and adding Pokémon -->
         <div popover id="pokemonPopup">
             <!-- Search box: calls pokeSearch() as you type -->
-            <input id= "pokeSearchBar", onkeyup=pokeSearch(pokeSearchBar) type = "text", placeholder="Search..">
+            <input class= "pokemonSearchBar", onkeyup=pokeSearch(pokemonPopup) type = "text", placeholder="Search..">
             <!-- Adds the first search result to the team (calls pokeAdd()) -->
-            <button onclick="pokeAdd(pokemonPopup)">Add Pokemon</button>
+            <button onclick="pokeAdd()">Add Pokemon</button>
+            <!-- displays possible results-->
+            <div class="resultsContainer"></div>
+
             <p id="popupText">Team Popup</p>
         </div>
 
         <!-- enemey Team popup -->
-        <div popover id="enemyPokemonPopup">
+        <div popover id="enemypokemonPopup">
             <!-- Search box: calls pokeSearch() as you type -->
-            <input id= "enemyPokeSearchBar", onkeyup=pokeSearch(enemyPokeSearchBar) type = "text", placeholder="Search..">
+            <input class= "pokemonSearchBar", onkeyup=pokeSearch(enemypokemonPopup) type = "text", placeholder="Search..">
             <!-- Adds the first search result to the team (calls pokeAdd()) -->
-            <button onclick="pokeAdd(enemyPokemonPopup)">Add Pokemon</button>
-            <p id="enemyPopupText">Enemy Team Popup</p>
+            <button onclick="pokeAdd()">Add Pokemon</button>
+            <!-- displays possible results-->
+            <div class="resultsContainer"></div>
+
+            <p id="enemypopupText">Enemy Team Popup</p>
         </div>
 
         <p>
@@ -395,6 +377,7 @@
                 }
             }
 
+    
         //////////////////////////////////////////////////////////////////////////
         //Generation Loads
         //////////////////////////////////////////////////////////////////////////
@@ -490,41 +473,40 @@
             // Clones main team container to build the popup selection mirror interface
             function popUpCreate() {
                 //creating user team popup
+                // grab relevent DOM areas (team container, popup location)
                 const teamContainer = document.querySelector(".teamContainer")
+                const teamBox = document.getElementById("pokemonPopup")
+
+                //clone teamcontainer
                 const clone = teamContainer.cloneNode(true)
                 clone.setAttribute('id','teambox')
-                const teambox = document.getElementById("pokemonPopup")
-                var i = 1
+
                 // Loop through each cloned slot and rename/wire it up for the popup
-                for (const node of clone.children) {
-                    const actionNode = node.children[0];
+                var i = 1;
+                for (const actionNode of clone.children) {
                     actionNode.removeAttribute('popovertarget');
                     actionNode.setAttribute('id', `pokeEntry${i}mirror`);
-                    actionNode.setAttribute('onclick', `displayEntry(${undefined}, ${i})`);
-                    actionNode.setAttribute('class', 'closed');
-                    i += 1
+                    actionNode.setAttribute('onclick', `displayEntry(${actionNode.id})`);
+                    i += 1;
                 };
                 //append selection box mirror to popup
-                teambox.appendChild(clone);
+                teamBox.appendChild(clone);
                 //then add hidden editbox
                 const editbox = document.createElement('div');
                 editbox.setAttribute('id', 'editBox');
-                editbox.setAttribute('class', 'hidden');
-                teambox.appendChild(editbox);
+                teamBox.appendChild(editbox);
 
                 //creating enemy team popup
                 const enemyTeamContainer = document.querySelector(".enemyTeamContainer");
                 const enemyClone = enemyTeamContainer.cloneNode(true);
                 enemyClone.setAttribute('id','enemyTeamBox');
-                const enemyTeambox = document.getElementById("enemyPokemonPopup");
-                var i = 1;
+                const enemyTeambox = document.getElementById("enemypokemonPopup");
                 // Loop through each cloned slot and rename/wire it up for the popup
-                for (const node of enemyClone.children) {
-                    const actionNode = node.children[0];
+                var i = 1;
+                for (const actionNode of enemyClone.children) {
                     actionNode.removeAttribute('popovertarget');
-                    actionNode.setAttribute('id', `enemyPokeEntry${i}mirror`);
-                    actionNode.setAttribute('onclick', `displayEntry(\'enemy\', ${i})`);
-                    actionNode.setAttribute('class', 'closed');
+                    actionNode.setAttribute('id', `enemypokeEntry${i}mirror`);
+                    actionNode.setAttribute('onclick', `displayEntry(${actionNode.id})`);
                     i += 1;
                 };
                 //append selection box mirror to popup
@@ -532,7 +514,6 @@
                 //then add hidden editbox
                 const enemyEditbox = document.createElement('div');
                 enemyEditbox.setAttribute('id', 'enemyEditBox');
-                enemyEditbox.setAttribute('class', 'hidden');
                 enemyTeambox.appendChild(enemyEditbox);
             };
 
@@ -540,71 +521,63 @@
             //search funtion
             // Filters Pokedex data entries based on user input search queries
             // Holds the Pokemon that match the current search text
-            function pokeSearch(bar){
-                console.log(bar)
-                // Read what the user typed
-                let name = bar.value
-                pokeSearchList = []
-                console.log(name)
+            function pokeSearch(DOM){
+                console.log(DOM)
+                //Read what the user typed
+                const searchBar = DOM.querySelector('.pokemonSearchBar')
+                const searchTerm = searchBar.value
+                console.log(searchTerm)
+                
+                //display possible results filtered by search term (empty innerHTML every update)
+                const searchResults = DOM.querySelector('.resultsContainer')
+                searchResults.innerHTML = ''
+                console.log(searchResults)
                 // Keep every Pokemon whose name starts with the search text
                 for (const pokemon of pokeData) {
-                    if (pokemon["name"].toLowerCase().startsWith(name)) {
-                        pokeSearchList.push(pokemon)
+                    if (pokemon["name"].toLowerCase().startsWith(searchTerm)) {
+                        const resultItem = document.createElement('li')
+                        const result = document.createElement('div')
+                        result.innerHTML = pokemon["name"]
+                        result.addEventListener('click', () => {pokeAdd(pokemon)})
+                        resultItem.appendChild(image(pokemon["name"]))
+                        resultItem.appendChild(result)
+                        searchResults.appendChild(resultItem)
                     }
-                }
+                }   
+
             };
 
             
             // ---- ADD POKEMON ----
-            //adds pokemon data to each pokemon entry
-            // Adds selected Pokémon sprites and data attributes into active team slots
-            function pokeAdd(element, num = 13){
-                if (element == null || element.id == 'pokemonPopup') {
-                    element = document.querySelector('.teamContainer')
-                } else {
-                    element = document.querySelector('.enemyTeamContainer')
-                }
+            // adds pokemon data to each pokemon entry
+            // adds selected Pokémon sprites and data attributes into team slots
+            function pokeAdd(pokemon){
+                console.log(pokemon)
+
                 //init pokmeon to add
-                // Uses the first match from the search list
-                const pokemon = pokeSearchList[0];
                 const name = pokemon.name.toLowerCase();
                 pokemon.moves = pokeMoves[`${name}`];
                 //sets up starting ability as default
                 pokemon.activeAbility = pokemon.abilities[0]
 
                 //locating team areas
-                //main team locaitons
-                const teamArea = element.querySelectorAll(".entry");
-                //popup team locations
-                const popupArea = document.querySelectorAll(`.${element.className}`)[1]
-                const popupTeamArea = popupArea.querySelectorAll(".entry");
+                //main team locaiton
+                const teamArea = document.querySelector('#selectionBox')
+                //grab main entry locations
+                const entries = teamArea.querySelectorAll('.entry')
 
                 //pokemon image overlay
                 // Build the sprite image for this Pokemon
-                const pokeImage = document.createElement('img');
-                pokeImage.setAttribute('src', `static/img/pokemon_collection/${pokemon["name"]}.webp`);
-                pokeImage.setAttribute('alt', `${pokemon["name"]} sprite`);
-                pokeImage.setAttribute('class', 'pokeSprite');
+                const pokeImage = image(name)
 
                 //find location to insert new pokemon (may overwrite)
-                let location = teamArea[num % TEAM_LIMIT].childNodes[1]
-                console.log(location)
-                let mirrorLocation = popupTeamArea[num % TEAM_LIMIT].childNodes[1]
-                if (num == 13) {
-                    location = element.querySelector('.open');
-                    mirrorLocation = popupArea.querySelector('.open');
-                }
+                const [baseEntry, popupEntry] = document.querySelectorAll('.highlighted')
 
                 //clean up old image
-                // (index % TEAM_LIMIT wraps around so slots cycle 1-6)
-                location.innerHTML = '';
-                mirrorLocation.innerHTML = '';
-                //attaches pokemon data/pic to entry
-                location.entry = pokemon;
-                location.appendChild(pokeImage);
+                baseEntry.innerHTML = ''
 
                 // update session storage
-                let locationID = (location.id.at(-1))
+                let locationID = (DOM.id.at(-1))
                 if (element.className == 'enemyTeamContainer') {
                     locationID = String(Number(location.id.at(-1))+6)
                     console.log(locationID)
@@ -613,47 +586,38 @@
                 
                 //update popup
                 // Copy the sprite into the popup's team mirror too
-                const newPokeImage = pokeImage.cloneNode();
-                mirrorLocation.entry = pokemon;
-                mirrorLocation.appendChild(newPokeImage);
+                
                 // update popup display
-                displayEntry(element, locationID)
             };
 
             // ---- DISPLAY ENTRY DETAILS ----
             //this is for display of popup to adjust evs not complete at moment
             // Displays detailed stats or configuration options when clicking a team entry
-            function displayEntry(element = document.querySelector('.teamContainer'), num) {
-                num = num % TEAM_LIMIT
-                if (element == 'enemy') {
-                    element = document.querySelector('.enemyTeamContainer')
-                }
-                // Find the popup team box and the clicked slot
-                const displayContainer = document.querySelectorAll(`.${element.className}`)[1]
-                console.log(displayContainer)
+            function displayEntry(DOMclicked) {
 
-                //close all .open nodes
+                //close all current highlighted nodes
                 try {
-                    const list = document.querySelectorAll('.open')
-                    for (let node of list)
-                        if (node.id != 'editBox' && node.id != 'enemyTeamBox')
-                            node.setAttribute('class', 'closed')
+                    const list = document.querySelectorAll('.highlighted')
+                    for (const node of list)
+                        node.classList.toggle('highlighted')
                 } catch (error) {
                 }
 
-                //identify selected nodes (base and mirror popup)
-                let entry = ''
-                let entryBase = ''
-                if (element.className == 'enemyTeamContainer') {
-                    console.log(num)
-                    entry = document.querySelector(`#enemyPokeEntry${num}mirror`)
-                    entryBase = document.querySelector(`#enemyPokeEntry${num}`)
+                //identify selected nodes (base (DOMclicked) and mirror popup)
+                let otherDOM = ''
+                if (DOMclicked.id.includes('mirror')) {
+                    otherDOM = document.querySelector(`#${DOMclicked.id.slice(0,-6)}`)
                 } else {
-                    entry = document.querySelector(`#pokeEntry${num}mirror`)
-                    entryBase = document.querySelector(`#pokeEntry${num}`)
+                    otherDOM = document.querySelector(`#${DOMclicked.id}mirror`)
                 }
-                entry.setAttribute('class', 'open')
-                entryBase.setAttribute('class', 'open')
+                console.log(`#${DOMclicked.id.slice(0,-6)}`)
+                console.log(DOMclicked.id)
+                console.log()
+                console.log(otherDOM)
+
+                //toggle highlighted attribute for css styling for highlighting
+                DOMclicked.classList.toggle('highlighted')
+                otherDOM.classList.toggle('highlighted')
 
                 //pull out pokedata for display
                 let pokemonEntry = ''
@@ -795,14 +759,14 @@
                     statTrueValueBox.setAttribute('id',`${stat}_TrueValue`);
                     let baseStateValue = 0
                     if (stat == 'hp') {
-                        baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],undefined,undefined,undefined);
+                        baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],null,null,null);
                         if (pokemonEntry.activeStats) {
-                            baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],undefined,pokemonEntry.activeStats[stat],undefined);
+                            baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],null,pokemonEntry.activeStats[stat],undefined);
                         }
                     } else {
-                        baseStatValue = statCalc(pokemonEntry.baseStats[stat],undefined,undefined,undefined, undefined)
+                        baseStatValue = statCalc(pokemonEntry.baseStats[stat],null,null,null, null)
                         if (pokemonEntry.activeStats) {
-                            baseStatValue = statCalc(pokemonEntry.baseStats[stat],undefined,pokemonEntry.activeStats[stat],undefined, undefined)
+                            baseStatValue = statCalc(pokemonEntry.baseStats[stat],null,pokemonEntry.activeStats[stat],undefined, undefined)
                         }
                     }
                     statTrueValueBox.innerHTML = `${baseStatValue}`;
