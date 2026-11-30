@@ -181,7 +181,7 @@
                 try {
                     const activeMoveList = document.querySelector('.MovesA')
                     const selectedMove = activeMoveList.querySelector('.selectedMove');
-                    selectedMove.setAttribute('class', 'ActiveMoveA');
+                    selectedMove.classList.toggle('selectedMove', false);
                 } catch (error) {
                     //console.log('no move selected');
                 };
@@ -190,14 +190,14 @@
                 try {
                     const activePokemon = document.querySelector('#ActiveSpriteA');
                     activePokemon.classList.toggle('highlight', false)
-                    const selectedPokemon = document.querySelector(`.activeEntry`);
+                    const selectedPokemon = document.querySelector(`.entryA.activeEntry`);
                     selectedPokemon.classList.toggle('activeEntry', false)
                 } catch (error) {
                     console.log('no pokemon selected', error);
                 };
 
                 //highlights selected move
-                moveid.setAttribute('class', 'selectedMove');
+                moveid.classList.toggle('selectedMove', true);
             };
 
             //Highlight function for enemy team//
@@ -207,23 +207,23 @@
                 try {
                     const activeMoveList = document.querySelector('.MovesE')
                     const selectedMove = activeMoveList.querySelector('.selectedMove');
-                    selectedMove.setAttribute('class', 'ActiveMoveE');
+                    selectedMove.classList.toggle('selectedMove', false);
                 } catch (error) {
-                    console.log(error);
+                    //console.log(error);
                 };
 
                 //unhighlights selected pokemon
                 try {
-                    const activePokemon = document.querySelector('#activePokemonHighlightE');
-                    activePokemon.setAttribute('id', 'activePokemonE');
-                    const selectedPokemon = document.querySelector(`.activeEntry`);
-                    selectedPokemon.setAttribute('class', `entry`);
+                    const activePokemon = document.querySelector('#ActiveSpriteE');
+                    activePokemon.classList.toggle('highlight', false)
+                    const selectedPokemon = document.querySelector(`.entryE.activeEntry`);
+                    selectedPokemon.classList.toggle('activeEntry');
                 } catch (error) {
-                    console.log(error);
+                    //console.log(error);
                 };
 
                 //highlights selected move
-                moveid.setAttribute('class', 'selectedMove');
+                moveid.classList.toggle('selectedMove', true);
             };
 
             //adds pokemon data to each pokemon entry
@@ -290,7 +290,7 @@
 
             function toSwap(toSwap) {
                 //grabs pokemon to swap
-                //console.log(toSwap)
+                console.log(toSwap)
 
                 //grabs active pokemon
                 let activePokemonloc = ''
@@ -303,21 +303,39 @@
 
                 //unhighlights old pokemon if already chosen previously
                 try {
-                    const activeEntry = document.querySelector('.activeEntry')
-                    activeEntry.classList.toggle('activeEntry')
+                    let activeEntry = ''
+
+                    if (toSwap.id.includes('E')) {
+                        const eSprite = document.querySelector('.PSpriteE')
+                        activeEntry = eSprite.querySelector('.activeEntry')
+                    } else {
+                        const aSprite = document.querySelector('.PSpriteA')
+                        activeEntry = aSprite.querySelector('.activeEntry')
+                    }
+                    console.log(activeEntry)
+                    activeEntry.classList.toggle('activeEntry', false)
                 } catch (error) {
+                    //console.log(error)
                 }
 
                 //grabs selected move if choesen and unhighlights
                 try {
-                    const activeMoveList = document.querySelector('.MovesA')
-                    const selectedMove = activeMoveList.querySelector('.selectedMove');
-                    selectedMove.setAttribute('class', 'ActiveMoveA')
+                    let selectedMove = ''
+                    if (toSwap.id.includes('E')) {
+                        const eteamloc = document.querySelector('.MovesE')
+                        selectedMove = eteamloc.querySelector('.selectedMove')
+                    } else {
+                        console.log(document.querySelector('.MovesA'))
+                        const ateamloc = document.querySelector('.MovesA')
+                        selectedMove = ateamloc.querySelector('.selectedMove')
+                    }
+                    selectedMove.classList.toggle('selectedMove', false)
                 } catch (error) {
+                    //console.log(error)
                 }
 
                 activePokemonloc.classList.toggle('highlight', true) //true makes it only toggle on
-                toSwap.classList.toggle('activeEntry')
+                toSwap.classList.toggle('activeEntry', true)
             }
 
             function turn() {

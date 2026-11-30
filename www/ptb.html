@@ -558,7 +558,6 @@
                 const name = pokemon.name.toLowerCase();
                 pokemon.moves = pokeMoves[`${name}`];
                 //sets up starting ability as default
-                pokemon.activeAbility = pokemon.abilities[0]
 
                 //locating team areas (if idx not provided)
                 //find location to insert new pokemon (may overwrite)
@@ -659,12 +658,17 @@
                 console.log('progress1.5')
                 const abilityBox = document.createElement('select');
                 abilityBox.setAttribute('class', `selectAbilityBox`);
-                abilityBox.setAttribute('class', 'ability');
+                abilityBox.setAttribute('id', 'ability');
                 //inits and checks if session has previous ability
                 let activeAbility = ''
                 if (pokemonEntry.activeAbility) {
                         activeAbility = pokemonEntry.activeAbility;
                     };
+                    //generic empty option default and append to move box
+                    const emptyAbility = document.createElement('option');
+                    emptyAbility.setAttribute('value', '');
+                    emptyAbility.innerHTML = `>--Choose an Ability--<`;
+                    abilityBox.appendChild(emptyAbility);
                 for (ability of pokemonEntry.abilities) {
                     const possibleAbility = document.createElement('option');
                     possibleAbility.setAttribute('class', `${ability}`);
@@ -673,7 +677,7 @@
                     if (activeAbility && ability === activeAbility) {
                         possibleAbility.selected = true
                     }
-                    abilityBox.addEventListener('change',abilityAttach);
+                    abilityBox.addEventListener('change', () => abilityAttach(event.currentTarget));
                     abilityBox.appendChild(possibleAbility);
                 };
 
@@ -843,13 +847,11 @@
             };
         
             // Event function to be attached to pokemon abilities to attach ability to saved entry.
-            function abilityAttach() {
-                const chosenAbility = document.querySelector('#ability');
-                console.log(chosenAbility);
-                const ability = chosenAbility.value;
+            function abilityAttach(abilityDOM) {
+                const ability = abilityDOM.value;
 
                 //updates session storage pokemon entry's ability
-                const pokemonEntry = document.querySelectorAll('.highlighted');
+                const pokemonEntry = document.querySelector('.highlighted');
                 pokemonEntry.entry.activeAbility = ability;
                 updateStorage(pokemonEntry)
             };
