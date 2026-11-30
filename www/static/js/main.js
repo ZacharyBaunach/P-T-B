@@ -37,6 +37,8 @@ async function loadTeam() {
     }
 }
 
+
+
 // creates img DOM element given pokemon name
 function image(name){
     const pokeImage = document.createElement('img')
@@ -45,6 +47,7 @@ function image(name){
     pokeImage.setAttribute('class', 'pokeSprite')
     return pokeImage
 }
+
 
 // Stat Calc for hp
 function hpStatCalc(baseVal, IV = 0, EV = 0, level = 50) {
