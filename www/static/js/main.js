@@ -24,16 +24,8 @@ document.addEventListener('DOMContentLoaded', function() {
 async function loadTeam() {
     for (let p = 1; p <= TEAM_LIMIT*2; p++) {
         if (sessionStorage[p]){
-            pokeSearchList.push(JSON.parse(sessionStorage.getItem(p)))
             console.log(`loading index ${p}`)
-            team = ''
-            if (p <= TEAM_LIMIT) {
-                team = 'enemy'
-            } else {
-                'user'
-            }
-            pokeAdd(team)
-            pokeSearchList.pop()
+            pokeAdd(JSON.parse(sessionStorage.getItem(p)), p)
         }   else {
             console.log(`empty session storage of index ${p}`)
         }
@@ -47,6 +39,17 @@ function image(name){
     pokeImage.setAttribute('alt', `${name} sprite`)
     pokeImage.setAttribute('class', 'pokeSprite')
     return pokeImage
+}
+
+// update session storage
+function updateStorage(entryLocation) {
+    let locationID = (entryLocation.id.at(-1))
+    console.log('locationID: ', locationID)
+    if (entryLocation.id.includes('enemy')) {
+        locationID = String(Number(entryLocation.id.at(-1))+6)
+    }
+    sessionStorage.setItem(`${locationID}`, JSON.stringify(entryLocation.entry));
+                
 }
 
 // Stat Calc for hp

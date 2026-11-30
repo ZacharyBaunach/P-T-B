@@ -437,24 +437,30 @@ img.site-logo {
     list-style-type: none;
 }
 
-#activePokemonHighlight, #teamid2Highlight, #teamid3Highlight, #teamid4Highlight,
-#teamid5Highlight, #teamid6Highlight {
+.highlight {
     outline :5px solid #ff2c2c;
 }
 
 /* overlay images in battle.html */
-.entry, .ActiveSpriteA, .ActiveSpriteE {
+.entry, #ActiveSpriteA, #ActiveSpriteE {
+    min-height: 45px;
+    min-width: 45px;
     display: grid;
+}
+.entryA, .entryE {
+    background-image: url('../img/Pokeball.png');
+    background-size: cover;
+    width: 45px;
 }
 .activeEntry {
     display: grid;
     outline :3px solid #ff2c2c;
 }
-.entry img, .activeEntry img, .ActiveSpriteA img, .ActiveSpriteE img {
+.entry img, .activeEntry img, #ActiveSpriteA img, #ActiveSpriteE img {
     grid-area: overlay;
 }
 
-#activePokemon, #activePokemonHighlight {
+.activePokemon {
     width: 200px;
     height: 200px;
 }
@@ -501,17 +507,16 @@ img.site-logo {
     list-style-type: none;
 }
 
-#editBox, #enemyEditBox {
+#editBox, #enemyeditBox {
     height: 300px;
     background: rgb(220, 220, 220);
 }
 
 
-#statsContainer {
+.statsContainer {
     display: flex
 }
-
-#statSliderContainer, #statTextContainer, #statvalueContainer {
+.statSliderContainer, .statTextContainer, .statvalueContainer {
     display: flex;
     flex-direction: column;
     max-width: 200px;
