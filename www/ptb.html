@@ -772,14 +772,14 @@
                     statTrueValueBox.setAttribute('class',`${stat}_TrueValue`);
                     let baseStateValue = 0
                     if (stat == 'hp') {
-                        baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],null,null,null);
+                        baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],undefined,undefined,undefined);
                         if (pokemonEntry.activeStats) {
-                            baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],null,pokemonEntry.activeStats[stat],undefined);
+                            baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],undefined,pokemonEntry.activeStats[stat],undefined);
                         }
                     } else {
-                        baseStatValue = statCalc(pokemonEntry.baseStats[stat],null,null,null, null)
+                        baseStatValue = statCalc(pokemonEntry.baseStats[stat],undefined,undefined,undefined, undefined)
                         if (pokemonEntry.activeStats) {
-                            baseStatValue = statCalc(pokemonEntry.baseStats[stat],null,pokemonEntry.activeStats[stat],undefined, undefined)
+                            baseStatValue = statCalc(pokemonEntry.baseStats[stat],undefined,pokemonEntry.activeStats[stat],undefined, undefined)
                         }
                     }
                     statTrueValueBox.innerHTML = `${baseStatValue}`;
@@ -857,7 +857,7 @@
         
             // Event function to be attached to statSliders to update saved EV count and reflect on actual stat values.
             function statSliderUpdate() {
-                const statSliders = document.querySelector('#statSliderContainer').children
+                const statSliders = document.querySelector('.statSliderContainer').children
                 let currentStats = {}
                 for (statSlider of statSliders) {
                     const statsliderID = statSlider.id
