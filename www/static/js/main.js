@@ -4,6 +4,7 @@ console.log("main.js loaded - edit me in www/static/js/main.js");
 // TEAM_LIMIT = max team members, MOVE_LIMIT = max moves
 const TEAM_LIMIT = 6
 const MOVE_LIMIT = 4
+const POKEBALL_IMG = "static/img/Pokeball.png"
 // list of pokemon to add (for adding session storage)
 let pokeSearchList = []
 // Holds the Pokedex data and Pokemon Move data fetched from the server
@@ -25,11 +26,13 @@ async function loadTeam() {
         if (sessionStorage[p]){
             pokeSearchList.push(JSON.parse(sessionStorage.getItem(p)))
             console.log(`loading index ${p}`)
-            if (p<=TEAM_LIMIT) {
-                pokeAdd(undefined,p-1)
+            team = ''
+            if (p <= TEAM_LIMIT) {
+                team = 'enemy'
             } else {
-                pokeAdd('enemy',p-1)
+                'user'
             }
+            pokeAdd(team)
             pokeSearchList.pop()
         }   else {
             console.log(`empty session storage of index ${p}`)
@@ -54,7 +57,7 @@ function hpStatCalc(baseVal, IV = 0, EV = 0, level = 50) {
     const actualVal = ((2*baseVal + IV + EV/4)*level)/100+level+10
     return actualVal
 }
-// Sstat Calc for atk, def, spa, spd, spe
+// Stat Calc for atk, def, spa, spd, spe
 function statCalc(baseVal, IV = 0, EV = 0, level = 50, nature = 1) {
     const actualVal = (((2*baseVal + IV + EV/4)*level)/100+5) * nature
     return actualVal
