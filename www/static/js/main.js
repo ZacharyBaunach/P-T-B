@@ -4,6 +4,8 @@ console.log("main.js loaded - edit me in www/static/js/main.js");
 // TEAM_LIMIT = max team members, MOVE_LIMIT = max moves
 const TEAM_LIMIT = 6
 const MOVE_LIMIT = 4
+const MAX_EVs = 510
+const MAx_EVs_per_move = 252
 const POKEBALL_IMG = "static/img/Pokeball.png"
 // list of pokemon to add (for adding session storage)
 let pokeSearchList = []
@@ -44,7 +46,7 @@ function image(name){
 // update session storage
 function updateStorage(entryLocation) {
     let locationID = (entryLocation.id.at(-1))
-    console.log('locationID: ', locationID)
+    //console.log('locationID: ', locationID)
     if (entryLocation.id.includes('enemy')) {
         locationID = String(Number(entryLocation.id.at(-1))+6)
     }
