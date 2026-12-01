@@ -191,6 +191,13 @@
 
         </ul>
 
+        <ul>
+            <li onclick = "findRandPKM(randomPokemon)">
+                See a Random Pokemon
+            </li>
+        </ul>
+
+
         <!-- POKEMON GALLERY -->
         <!--Pokemon Database-->
         <!-- Homepage grid gallery displaying Pokémon collection sprites -->
@@ -415,12 +422,43 @@
         }
 
         //////////////////////////////////////////////////////////////////////////
+        //Random Pokemon Load
+        //////////////////////////////////////////////////////////////////////////
+
+
+        //////////////////////////////////////////////////////////////////////////
+        //Type filter 
+        //////////////////////////////////////////////////////////////////////////
+
+            // function typeFilter(type){
+
+            //      deloadPokemon()
+
+            //      const templateContainer = document.querySelector('.homepagePokemon')
+            //      // create entrys
+            //      for (let i = 0; i < 15; i++){
+            //          if (pokeData[i].type == type){
+            //              const template = document.createElement('a')
+            //          template.setAttribute('href', `Pokemon/${i+1}`)
+            //          template.className='pokemonImageLink'
+            //          const image = document.createElement('img')
+            //          image.setAttribute('class', 'pokemonImage')
+            //          image.setAttribute('src', `static/img/pokemon_collection/${pokeData[i].name}.webp`)
+            //          image.setAttribute('alt', `${pokeData[i].name}`)
+            //          template.appendChild(image)
+            //          templateContainer.appendChild(template)
+            //          }
+
+            //      }
+            //  }
+
+        //////////////////////////////////////////////////////////////////////////
         //Load More Button
         //////////////////////////////////////////////////////////////////////////
 
         
             // Loads additional pokemon templates at the user's request
-            async function showMorePokemon(id){
+            function showMorePokemon(id){
                 // create pokmon templete images/call buttons
                 // grab template container
                 const templateContainer = document.querySelector('.homepagePokemon')

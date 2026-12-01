@@ -13,11 +13,26 @@ let pokeSearchList = []
 let pokeData = [];
 let pokeMoves = [];
 
+let randomPokemon = Math.random(647)
+
 // Event listener waiting for DOM content load to fetch Pokedex database entries
 document.addEventListener('DOMContentLoaded', function() {
     console.log("Loaded page");
     pageLoad();
 });
+
+document.addEventListener("load", findRandPKM(randomPokemon))
+//Creates a link to a random Pokemon page on page load
+        function findRandPKM(randID){
+
+            // grab template container
+            const templateContainer = document.querySelector('.homepagePokemon')
+
+            //Create a link to the proper page
+            const template = document.createElement('a')
+            template.setAttribute('href', `Pokemon/${randID+1}`)
+            template.className='pokemonImageLink'
+        }
 
 // ---- RESTORE SAVED TEAM ----
 //checks sessionStorage and loads in 'saved' team
@@ -33,6 +48,8 @@ async function loadTeam() {
         }
     }
 }
+
+
 
 // creates img DOM element given pokemon name
 function image(name){

@@ -31,11 +31,14 @@ def getPokeMoves():
 
 @app.route("/Pokemon/<id>")
 def pokemonProfile(id):
+
+
     with open('db/Pokedex.json', 'r', encoding='utf-8') as file:
         pokedex = json.load(file)
 
     FIRSTPOKEMON = 0
     LASTPOKEMON = 646
+
     
     pd = pokedex[int(id)-1]
 
