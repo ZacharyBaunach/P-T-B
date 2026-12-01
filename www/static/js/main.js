@@ -13,25 +13,27 @@ let pokeSearchList = []
 let pokeData = [];
 let pokeMoves = [];
 
-let randomPokemon = Math.random(647)
-
 // Event listener waiting for DOM content load to fetch Pokedex database entries
 document.addEventListener('DOMContentLoaded', function() {
     console.log("Loaded page");
     pageLoad();
+    findRandPKM()
 });
 
-document.addEventListener("load", findRandPKM(randomPokemon))
+document.addEventListener("load", findRandPKM(randomPokemon),{once:true});
 //Creates a link to a random Pokemon page on page load
-        function findRandPKM(randID){
+        function findRandPKM(){
 
-            // grab template container
-            const templateContainer = document.querySelector('.homepagePokemon')
+            // Get a random number 
+            let randomPokemon = Math.floor(Math.random()* (647-1)) 
 
+            const randPkmList = document.getElementById('randomPokemonList')
             //Create a link to the proper page
-            const template = document.createElement('a')
-            template.setAttribute('href', `Pokemon/${randID+1}`)
-            template.className='pokemonImageLink'
+            const randPkmButton = document.createElement('a')
+            randPkmButton.setAttribute('href', `Pokemon/${randomPokemon}`)
+            randPkmButton.setAttribute('class', 'randomPokemonButton')
+            randPkmButton.innerHTML = "See a Random Pokemon"
+            randPkmList.appendChild(randPkmButton)
         }
 
 // ---- RESTORE SAVED TEAM ----
