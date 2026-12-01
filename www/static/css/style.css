@@ -405,7 +405,6 @@ img.site-logo {
 
 :hover.selectedMove{
     cursor: default;
-    outline:5px solid #ff2c2c;
 }
 
 /* Main action button used to trigger turn execution */
