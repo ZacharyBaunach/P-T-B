@@ -248,7 +248,42 @@ img.site-logo {
 /* ==========================================================================
    Pokemon Stats template pages
    ========================================================================== */
+    /* Buttons to add pokemon to team from stats page */
+#addFromStats{
+    display: flex;
 
+    list-style-type: none;
+
+    flex-direction: row;
+}
+
+#addToAllyFromStats{
+    display: flex;
+
+    padding: 15px;
+
+    margin-right: 100px;
+
+    border: 5px solid #222;
+
+    border-radius: 60px;
+
+    cursor: pointer;
+}
+
+#addToEnemyFromStats{
+    display: flex;
+
+    padding: 15px;
+
+    margin-left: 100px;
+
+    border: 5px solid #222;
+
+    border-radius: 60px;
+
+    cursor: pointer;
+}
    /* Sizing for Pokemon Images on Template stat pages */
 .pokemonTemplateImage{
     display:flex;
@@ -887,5 +922,164 @@ img.site-logo {
     .nav_list:hover,
     .pokemonFilterItems:hover {
         background-color: #65cbe4;
+    }
+}
+
+/* Feedback form fields */
+.feedbackField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.feedbackField label {
+    line-height: 1.5;
+    font-size: 0.75rem;
+}
+
+.feedbackInput {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 0.75rem;
+    color: #222;
+    background-color: #fff;
+    border: 4px solid #222;
+    border-radius: 8px;
+}
+
+textarea.feedbackInput {
+    resize: vertical;
+    min-height: 110px;
+}
+
+@media screen and (max-width: 600px) {
+    .pageBox {
+        margin: 12px 6px;
+        padding: 14px;
+        border-width: 10px;
+        border-radius: 30px;
+    }
+
+    .feedbackField label {
+        font-size: 0.65rem;
+    }
+
+    .feedbackInput {
+        font-size: 0.65rem;
+        padding: 10px;
+    }
+
+    .feedbackSubmit {
+        max-width: 100%;
+        padding: 14px 18px;
+        font-size: 9px;
+    }
+}
+
+/* Popover container */
+#pokemonPopup,
+#enemypokemonPopup {
+    width: min(92vw, 560px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 16px;
+    box-sizing: border-box;
+    border: 5px solid #222;
+    border-radius: 16px;
+    background-color: #84dbf0;
+}
+
+/* Edit box inside popup */
+#editBox,
+#enemyeditBox {
+    height: auto;
+    min-height: 260px;
+    padding: 14px;
+    margin-top: 10px;
+    background: rgb(220, 220, 220);
+    border: 3px solid #222;
+    border-radius: 10px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Stats rows: label | base | slider | final */
+.statsContainer {
+    display: grid;
+    grid-template-columns: minmax(75px, auto) 36px minmax(90px, 1fr) 42px;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.65rem;
+}
+
+/* Flatten/align columns if JS appends .statTextContainer / .statSliderContainer / .statTrueValueContainer */
+.statTextContainer,
+.statSliderContainer,
+.statTrueValueContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: none;
+}
+
+.statSlider {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Pokemon name & ability */
+.pokeDisplayStats {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.selectAbilityBox,
+.ability {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+    margin-bottom: 10px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 0.6rem;
+    box-sizing: border-box;
+}
+
+/* Move dropdowns: 2x2 grid or wrap cleanly inside popup */
+.moveBox {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+}
+
+.selectMoveBox,
+.move {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 0.55rem;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 600px) {
+    .statsContainer {
+        grid-template-columns: minmax(62px, auto) 30px minmax(65px, 1fr) 36px;
+        column-gap: 6px;
+        font-size: 0.55rem;
+    }
+
+    .moveBox {
+        grid-template-columns: 1fr;
     }
 }
