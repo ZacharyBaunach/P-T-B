@@ -22,7 +22,6 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
         <script>
-            let randomPokemon = Math.random(647)
             let loadMorePokemon = 15
             const LASTPOKEMONID = 641
             const GEN1 = 15
@@ -193,8 +192,8 @@
         </ul>
 
         <ul>
-            <li onclick = "typeFilter('fire')">
-                Fire
+            <li onclick = "findRandPKM(randomPokemon)">
+                See a Random Pokemon
             </li>
         </ul>
 
@@ -421,6 +420,11 @@
                 }
                 
         }
+
+        //////////////////////////////////////////////////////////////////////////
+        //Random Pokemon Load
+        //////////////////////////////////////////////////////////////////////////
+
 
         //////////////////////////////////////////////////////////////////////////
         //Type filter 
