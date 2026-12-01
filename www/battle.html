@@ -106,9 +106,6 @@
         <script>
             console.log("ready to load .js")
 
-            console.log(document.querySelector('#slot2'))
-            console.log(POKEBALL_IMG)
-
             //index init for loading pokemon from session storage in order
             let index = 0
 
@@ -232,7 +229,7 @@
                 //create pokemon img element
                 const pokeImage = image(pokemon["name"])
 
-                if (idx > 6) {
+                if (idx > 6 && index < 6) {
                     index = 6
                 }
 
@@ -240,13 +237,15 @@
                     if (idx > 6) {
                         const ActiveEPkmon = document.querySelector("#ActiveSpriteE")
                         pokeImage.setAttribute('class', 'activePokemon')
+                        pokeImage.entry = pokemon
                         ActiveEPkmon.appendChild(pokeImage)
-                        ActiveEPkmon.entry = pokemon
+                        
                     } else {
                         const ActivePkmon = document.querySelector("#ActiveSpriteA")
                         pokeImage.setAttribute('class', 'activePokemon')
+                        pokeImage.entry = pokemon
                         ActivePkmon.appendChild(pokeImage)
-                        ActivePkmon.entry = pokemon
+                        console.log(ActivePkmon)
                     }
                 } else {
 
@@ -263,7 +262,8 @@
 
                 //attaches pokemon data/pic to entry
                 pokeImage.setAttribute('id', `teamid${index%6+1}`)
-                teamArea[index % 6 - 1].entry = pokemon
+                pokeImage.entry = pokemon
+                console.log(pokeImage)
                 teamArea[index % 6 - 1].appendChild(pokeImage)
                 }
                 index += 1
@@ -272,7 +272,8 @@
             function activePokemonMoves() {
                 //grabs active pokemon and extracts pokemon entry
                 const activePokemonLoc = document.querySelector('#ActiveSpriteA')
-                const pokemonEntry = activePokemonLoc.entry
+                const activePokemon = activePokemonLoc.querySelector('.activePokemon')
+                const pokemonEntry = activePokemon.entry
                 const pokemonMoves = document.querySelectorAll('.ActiveMoveA')
                 for (i = 0; i < MOVE_LIMIT; i++) {
                     pokemonMoves[i].innerHTML = `${pokemonEntry.selectedMoves[i]}`
@@ -280,26 +281,29 @@
 
                 //does the same for enemy active pokemon and extracts pokemon entry
                 const activeEPokemonLoc = document.querySelector('#ActiveSpriteE')
-                const pokemonEEntry = activeEPokemonLoc.entry
+                const activeEPokemon = activeEPokemonLoc.querySelector('.activePokemon')
+                const pokemonEEntry = activeEPokemon.entry
                 const pokemonEMoves = document.querySelectorAll('.ActiveMoveE')
-                console.log(`${pokemonEEntry.selectedMoves}`)
+                //console.log(`${pokemonEEntry.selectedMoves}`)
                 for (j = 0; j < MOVE_LIMIT; j++) {
                     pokemonEMoves[j].innerHTML = `${pokemonEEntry.selectedMoves[j]}`
                 }
+                //console.log(activePokemon)
             }
 
             function toSwap(toSwap) {
                 //grabs pokemon to swap
-                console.log(toSwap)
+                console.log('toSwap DOM: ', toSwap)
 
                 //grabs active pokemon
-                let activePokemonloc = ''
+                let activePokemon = ''
                 if (toSwap.id.includes('E')) {
-                    activePokemonloc = document.querySelector('#ActiveSpriteE')
+                    const activePokemonloc = document.querySelector('#ActiveSpriteE')
+                    activePokemon = activePokemonloc.querySelector('.activePokemon')
                 } else {
-                    activePokemonloc = document.querySelector('#ActiveSpriteA')
+                    const activePokemonloc = document.querySelector('#ActiveSpriteA')
+                    activePokemon = activePokemonloc.querySelector('.activePokemon')
                 }
-                console.log(activePokemonloc)
 
                 //unhighlights old pokemon if already chosen previously
                 try {
@@ -312,7 +316,6 @@
                         const aSprite = document.querySelector('.PSpriteA')
                         activeEntry = aSprite.querySelector('.activeEntry')
                     }
-                    console.log(activeEntry)
                     activeEntry.classList.toggle('activeEntry', false)
                 } catch (error) {
                     //console.log(error)
@@ -333,52 +336,43 @@
                 } catch (error) {
                     //console.log(error)
                 }
-
-                activePokemonloc.classList.toggle('highlight', true) //true makes it only toggle on
+                activePokemon.classList.toggle('highlight', true) //true makes it only toggle on
                 toSwap.classList.toggle('activeEntry', true)
             }
 
             function turn() {
                 //grabs active pokemon entry
-                let activePokemon = ''
-                let activePokemonloc = ''
                 console.log('turn');
-                try{
-                    activePokemonloc = document.querySelector('#activePokemon');
-                    activePokemon = activePokemonloc.entry;
-                } catch (error){
-                    activePokemonloc = document.querySelector('#activePokemonHighlight');
-                    activePokemon = activePokemonloc.entry;
-                }
-                //grabs enemy pokemon entry
-                // const activeEPokemonloc = document.querySelector('#activeEPokemon')
-                // const enemyPokemon = activeEPokemonloc.entry
 
-                //find selected actions (moves or swapping)
-                //find  if selected moves
-                // try {
-                //     const selectedMove = document.querySelector('.selectedMove');
-                //     selectedMove.setAttribute('class', 'ActiveMoveA');
-                // } catch (error) {
-                // };
-                //determines if swapping
+                //player active pokemon
+                const activePokemonloc = document.querySelector('#ActiveSpriteA');
+                const activePokemon = activePokemonloc.childNodes[3];
+                console.log(activePokemon)
+                //enemy active pokemon
+                const activeEPokemonloc = document.querySelector('#ActiveSpriteE');
+                const activeEPokemon = activeEPokemonloc.childNodes[3];
+
+                //player team
+                const playerTeamloc = document.querySelector('.PSpriteA')
+    
+                //enemy team
+                const enemyTeamloc = document.querySelector('.PSpriteE')
                 
-                //swaping
+                //swaping main team
                 try {
-                    //find DOM element nodes
-                    const activePokemon = document.querySelector('.highlight');
-                    console.log(document.querySelector(`.activeEntry`))
-                    const selectedPokemon = document.querySelector(`.activeEntry`);
+                    //determine if team swap
+                    const selectedPokemon = playerTeamloc.querySelector('.activeEntry').children[0];
+                    console.log(selectedPokemon);
+                    console.log(selectedPokemon.entry);
 
-                    console.log(activePokemon, selectedPokemon)
+                    //console.log(activePokemon, selectedPokemon)
 
                     //peel entries
-                    const activeEntry = activePokemon.entry
-                    const selectedEntry = selectedPokemon.entry
+                    const temp = activePokemon.entry
 
                     //apply new entries to DOM nodes
-                    activePokemon.entry = selectedEntry
-                    selectedPokemon.entry = activeEntry
+                    activePokemon.entry = selectedPokemon.entry
+                    selectedPokemon.entry = temp
 
                     // update DOM elements nodes with new img
                     activePokemon.setAttribute('src',`static/img/pokemon_collection/${activePokemon.entry.name}.webp`)
@@ -386,7 +380,32 @@
 
                     activePokemonMoves();
                 } catch (error) {
-                    console.log('not swaping', error)
+                    //console.log('not swaping', error)
+                };
+
+                //swaping enemy team
+                try {
+                    //determine if team swap
+                    const selectedEPokemon = enemyTeamloc.querySelector('.activeEntry').children[0];
+                    console.log(selectedEPokemon);
+                    console.log(selectedEPokemon.entry);
+
+                    //console.log(activePokemon, selectedPokemon)
+
+                    //peel entries
+                    const temp = activeEPokemon.entry
+
+                    //apply new entries to DOM nodes
+                    activeEPokemon.entry = selectedEPokemon.entry
+                    selectedEPokemon.entry = temp
+
+                    // update DOM elements nodes with new img
+                    activeEPokemon.setAttribute('src',`static/img/pokemon_collection/${activeEPokemon.entry.name}.webp`)
+                    selectedEPokemon.setAttribute('src',`static/img/pokemon_collection/${selectedEPokemon.entry.name}.webp`)
+
+                    activePokemonMoves();
+                } catch (error) {
+                    //console.log('not swaping', error)
                 };
 
             }
