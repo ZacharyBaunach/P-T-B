@@ -88,17 +88,17 @@
 
                 <!-- Team slots: each button opens the popup (popovertarget) -->
                 <!-- Slots -->
-                <button id="pokeEntry1", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry1)"></button>
+                <button id="pokeEntry1", class="entry", popovertarget="pokemonPopup", popovertargetaction="show", onclick="displayEntry(pokeEntry1)"></button>
 
-                <button id="pokeEntry2", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry2)"></button>
+                <button id="pokeEntry2", class="entry", popovertarget="pokemonPopup", popovertargetaction="show", onclick="displayEntry(pokeEntry2)"></button>
 
-                <button id="pokeEntry3", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry3)"></button>
+                <button id="pokeEntry3", class="entry", popovertarget="pokemonPopup", popovertargetaction="show", onclick="displayEntry(pokeEntry3)"></button>
 
-                <button id="pokeEntry4", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry4)"></button>
+                <button id="pokeEntry4", class="entry", popovertarget="pokemonPopup", popovertargetaction="show", onclick="displayEntry(pokeEntry4)"></button>
 
-                <button id="pokeEntry5", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry5)"></button>
+                <button id="pokeEntry5", class="entry", popovertarget="pokemonPopup", popovertargetaction="show", onclick="displayEntry(pokeEntry5)"></button>
 
-                <button id="pokeEntry6", class="entry", popovertarget="pokemonPopup", onclick="displayEntry(pokeEntry6)"></button>
+                <button id="pokeEntry6", class="entry", popovertarget="pokemonPopup", popovertargetaction="show", onclick="displayEntry(pokeEntry6)"></button>
             </ul>
 
             <p>Enemy Team:</p>
@@ -107,17 +107,17 @@
 
                 <!-- Team slots: each button opens the popup (popovertarget) -->
                 <!-- Slots -->
-                <button id="enemypokeEntry1", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry1)"></button>
+                <button id="enemypokeEntry1", class="entry", popovertarget="enemypokemonPopup", popovertargetaction="show", onclick="displayEntry(enemypokeEntry1)"></button>
 
-                <button id="enemypokeEntry2", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry2)"></button>
+                <button id="enemypokeEntry2", class="entry", popovertarget="enemypokemonPopup", popovertargetaction="show", onclick="displayEntry(enemypokeEntry2)"></button>
 
-                <button id="enemypokeEntry3", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry3)"></button>
+                <button id="enemypokeEntry3", class="entry", popovertarget="enemypokemonPopup", popovertargetaction="show", onclick="displayEntry(enemypokeEntry3)"></button>
 
-                <button id="enemypokeEntry4", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry4)"></button>
+                <button id="enemypokeEntry4", class="entry", popovertarget="enemypokemonPopup", popovertargetaction="show", onclick="displayEntry(enemypokeEntry4)"></button>
 
-                <button id="enemypokeEntry5", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry5)"></button>
+                <button id="enemypokeEntry5", class="entry", popovertarget="enemypokemonPopup", popovertargetaction="show", onclick="displayEntry(enemypokeEntry5)"></button>
 
-                <button id="enemypokeEntry6", class="entry", popovertarget="enemypokemonPopup", onclick="displayEntry(enemypokeEntry6)"></button>
+                <button id="enemypokeEntry6", class="entry", popovertarget="enemypokemonPopup", popovertargetaction="show", onclick="displayEntry(enemypokeEntry6)"></button>
             </ul>
         </div>
 
@@ -551,7 +551,7 @@
                 enemyTeambox.appendChild(enemyClone);
                 //then add hidden editbox
                 const enemyEditbox = document.createElement('div');
-                enemyEditbox.setAttribute('id', 'enemyEditBox');
+                enemyEditbox.setAttribute('id', 'enemyeditBox');
                 enemyTeambox.appendChild(enemyEditbox);
             };
 
@@ -589,7 +589,7 @@
             // ---- ADD POKEMON ----
             // adds pokemon data to each pokemon entry
             // adds selected Pokémon sprites and data attributes into team slots
-            function pokeAdd(pokemon){
+            function pokeAdd(pokemon, idx = null){
                 console.log(pokemon)
 
                 //init pokmeon to add
@@ -598,34 +598,36 @@
                 //sets up starting ability as default
                 pokemon.activeAbility = pokemon.abilities[0]
 
-                //locating team areas
-                //main team locaiton
-                const teamArea = document.querySelector('#selectionBox')
-                //grab main entry locations
-                const entries = teamArea.querySelectorAll('.entry')
+                //locating team areas (if idx not provided)
+                //find location to insert new pokemon (may overwrite)
+                let [baseEntry, popupEntry] = ''
+                if (idx == null) {
+                    [baseEntry, popupEntry] = document.querySelectorAll('.entry.highlighted')
+                } else {
+                    console.log(idx)
+                    const entries = document.querySelectorAll('.entry')
+                    console.log(entries)
+                    baseEntry = entries[idx-1]
+                    popupEntry = entries[idx+11]
+                }
 
                 //pokemon image overlay
                 // Build the sprite image for this Pokemon
                 const pokeImage = image(name)
 
-                //find location to insert new pokemon (may overwrite)
-                const [baseEntry, popupEntry] = document.querySelectorAll('.highlighted')
-
-                //clean up old image
+                //clean up old image and add image(s) to team locations
                 baseEntry.innerHTML = ''
+                popupEntry.innerHTML = ''
+                baseEntry.entry = pokemon
+                baseEntry.appendChild(pokeImage)
+                popupEntry.appendChild(image(name))
 
-                // update session storage
-                let locationID = (DOM.id.at(-1))
-                if (element.className == 'enemyTeamContainer') {
-                    locationID = String(Number(location.id.at(-1))+6)
-                    console.log(locationID)
-                }
-                sessionStorage.setItem(`${locationID}`, JSON.stringify(pokemon));
+                console.log('baseEntry: ', baseEntry)
+                console.log('popupEntry: ', popupEntry)
+
+                updateStorage(baseEntry)
                 
-                //update popup
-                // Copy the sprite into the popup's team mirror too
-                
-                // update popup display
+                displayEntry(popupEntry)
             };
 
             // ---- DISPLAY ENTRY DETAILS ----
@@ -660,7 +662,11 @@
                 //pull out pokedata for display
                 let pokemonEntry = ''
                 try {
-                    pokemonEntry = entryBase.entry
+                    for (element of [DOMclicked, otherDOM]) {
+                        if (element.entry) {
+                            pokemonEntry = element.entry
+                        }
+                    }
                 } catch (error){
                     console.log(error)
                 }
@@ -671,21 +677,27 @@
 
                 try {
                 //main stat edit box
-                const editBox = displayContainer.parentNode.childNodes[12];
+                //check if main team or enemy team
+                let editBox = ''
+                if (DOMclicked.id.includes('enemy')) {
+                    editBox = document.querySelector('#enemyeditBox')
+                } else {
+                    editBox = document.querySelector('#editBox')
+                }
                 editBox.innerHTML = '';
                 console.log(editBox)
 
                 //text stat box
                 console.log('progress1')
                 const textbox = document.createElement("div");
-                textbox.setAttribute('id','pokeDisplayStats');
+                textbox.setAttribute('class','pokeDisplayStats');
                 textbox.innerHTML = `${pokemonEntry.name}`;
 
                 //creates the ability selection
                 console.log('progress1.5')
                 const abilityBox = document.createElement('select');
                 abilityBox.setAttribute('class', `selectAbilityBox`);
-                abilityBox.setAttribute('id', 'ability');
+                abilityBox.setAttribute('class', 'ability');
                 //inits and checks if session has previous ability
                 let activeAbility = ''
                 if (pokemonEntry.activeAbility) {
@@ -706,13 +718,13 @@
                 //sets up the four move selection boxes
                 console.log('progress2')
                 const moveBox = document.createElement("div");
-                moveBox.setAttribute('id',"moveBox");
+                moveBox.setAttribute('class','moveBox');
 
                 //create move selection dropdown menus
                 for (i = 1; i<=MOVE_LIMIT; i++) {
                     const move = document.createElement('select');
-                    move.setAttribute('class', `selectMoveBox`);
-                    move.setAttribute('id', `move${i}`);
+                    move.setAttribute('class', 'selectMoveBox');
+                    move.setAttribute('class', 'move');
                     //generic empty option default and append to move box
                     const emptyMove = document.createElement('option');
                     emptyMove.setAttribute('value', '');
@@ -736,29 +748,30 @@
                     };
                     moveBox.appendChild(move);
                 };
-                const dropMenus = moveBox.querySelectorAll(`.selectMoveBox`);
+                const dropMenus = moveBox.querySelectorAll('.move');
+                console.log('moveboxes', dropMenus)
                 for (menu of dropMenus) {
                     menu.addEventListener('change',onlyOneMove);
                 };
                 
                 //ajustable stat sliders
                 const statBox = document.createElement("div");
-                statBox.setAttribute('id',"statsContainer");
+                statBox.setAttribute('class',"statsContainer");
 
                 //stats text labels
                 const statTextContainer = document.createElement("div");
-                statTextContainer.setAttribute('id',"statTextContainer");
+                statTextContainer.setAttribute('class',"statTextContainer");
                 const statText = ["HP", "Attack", "Defence", "Sp Atk.", "Sp Def", "Speed"];
                 for (text of statText) {
                     const statTextBox = document.createElement("div");
-                    statTextBox.setAttribute('id',`${text}_Text`);
+                    statTextBox.setAttribute('class',`${text}_Text`);
                     statTextBox.innerHTML = `${text}`;
                     statTextContainer.appendChild(statTextBox);
                 };
 
                 //stats base values
                 const statvalueContainer = document.createElement("div");
-                statvalueContainer.setAttribute('id',"statTextContainer");
+                statvalueContainer.setAttribute('class',"statTextContainer");
                 const statList = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
                 for (const stat of statList) {
                     const statValueBox = document.createElement("div");
@@ -771,51 +784,51 @@
 
                 //stat slider DOM element creator
                 const statSliderContainer = document.createElement('div');
-                statSliderContainer.setAttribute('id',"statSliderContainer");
+                statSliderContainer.setAttribute('class',"statSliderContainer");
                 for (const stat of statList) {
                     const statSlider = document.createElement("input");
                     statSlider.setAttribute('type', 'range');
                     statSlider.setAttribute('class', 'statSlider');
                     statSlider.setAttribute('id', stat);
                     statSlider.setAttribute('min', 0);
-                    statSlider.setAttribute('max', 255);
+                    statSlider.setAttribute('max', MAx_EVs_per_move);
                     statSlider.setAttribute('value', 0);
                     if (pokemonEntry.activeStats) {
                         const statValue = pokemonEntry.activeStats[stat]
                         statSlider.setAttribute('value', statValue);
                     };
                     //attach event to stat sliders to update stat total
-                    statSlider.addEventListener('change',statSliderUpdate);
+                    statSlider.addEventListener('input', () => statSliderUpdate(event.currentTarget));
                     statSliderContainer.appendChild(statSlider);
                 };
 
                 //final stats text values
                 const statTrueValueContainer = document.createElement("div");
-                statTrueValueContainer.setAttribute('id',"statTrueValueContainer");
+                statTrueValueContainer.setAttribute('class',"statTrueValueContainer");
                 for (stat of statList) {
                     const statTrueValueBox = document.createElement("div");
                     statTrueValueBox.setAttribute('id',`${stat}_TrueValue`);
                     let baseStateValue = 0
                     if (stat == 'hp') {
-                        baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],null,null,null);
+                        baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],undefined,undefined,undefined);
                         if (pokemonEntry.activeStats) {
-                            baseStatValue = hpStatCalc(pokemonEntry.baseStats[stat],null,pokemonEntry.activeStats[stat],undefined);
+                            baseStatValue = Math.floor(hpStatCalc(pokemonEntry.baseStats[stat],undefined,pokemonEntry.activeStats[stat],undefined));
                         }
                     } else {
-                        baseStatValue = statCalc(pokemonEntry.baseStats[stat],null,null,null, null)
+                        baseStatValue = statCalc(pokemonEntry.baseStats[stat],undefined,undefined,undefined, undefined);
                         if (pokemonEntry.activeStats) {
-                            baseStatValue = statCalc(pokemonEntry.baseStats[stat],null,pokemonEntry.activeStats[stat],undefined, undefined)
-                        }
-                    }
+                            baseStatValue = Math.floor(statCalc(pokemonEntry.baseStats[stat],undefined,pokemonEntry.activeStats[stat],undefined, undefined));
+                        };
+                    };
                     statTrueValueBox.innerHTML = `${baseStatValue}`;
                     statTrueValueContainer.appendChild(statTrueValueBox);
                 };
 
 
                 //append all stats to editBox
-                console.log('appending to editbox')
+                console.log('appending to editbox');
                 statBox.appendChild(statTextContainer);
-                statBox.appendChild(statvalueContainer)
+                statBox.appendChild(statvalueContainer);
                 statBox.appendChild(statSliderContainer);
                 statBox.appendChild(statTrueValueContainer);
                 editBox.setAttribute('class', 'open');
@@ -825,14 +838,21 @@
                 editBox.appendChild(moveBox);
                 } catch (error) {
                     console.log(error)
-                }
+                };
             };
 
             //funtion to be attached to pokemon moves to make sure double moves are impossible and attaches values to entry
             function onlyOneMove() {
                 console.log('onlyOneMove triggered')
                 let selectedMoves = [];
-                const pokemonMoves = document.querySelectorAll('.selectMoveBox');
+                let pokemonMoves = '';
+                if (document.querySelector('#pokemonPopup').matches(':popover-open')) {
+                    const loc = document.querySelector('#pokemonPopup');
+                    pokemonMoves = loc.querySelectorAll('.move');
+                } else {
+                    const loc = document.querySelector('#enemypokemonPopup');
+                    pokemonMoves = loc.querySelectorAll('.move');
+                }
                 console.log(pokemonMoves);
                 for (menu of pokemonMoves) {
                     console.log(menu);
@@ -852,51 +872,59 @@
                         };
                     };
                 };
-                const pokemonEntry = document.querySelectorAll('.open')[1];
+                console.log('onlyonemove', document.querySelectorAll('.open'))
+                const pokemonEntry = document.querySelector('.highlighted');
                 pokemonEntry.entry.selectedMoves = selectedMoves;
 
-                const locationID = (pokemonEntry.id.at(-7))
-                sessionStorage.setItem(`${locationID}`, JSON.stringify(pokemonEntry.entry));
+                updateStorage(pokemonEntry);
+                
             };
         
             // Event function to be attached to pokemon abilities to attach ability to saved entry.
             function abilityAttach() {
                 const chosenAbility = document.querySelector('#ability');
-                console.log(chosenAbility)
-                const ability = chosenAbility.value
+                console.log(chosenAbility);
+                const ability = chosenAbility.value;
 
                 //updates session storage pokemon entry's ability
-                const pokemonEntry = document.querySelectorAll('.open')[1];
+                const pokemonEntry = document.querySelectorAll('.highlighted');
                 pokemonEntry.entry.activeAbility = ability;
-                const locationID = (pokemonEntry.id.at(-7))
-                sessionStorage.setItem(`${locationID}`, JSON.stringify(pokemonEntry.entry));
+                updateStorage(pokemonEntry)
             };
         
             // Event function to be attached to statSliders to update saved EV count and reflect on actual stat values.
-            function statSliderUpdate() {
-                const statSliders = document.querySelector('#statSliderContainer').children
-                let currentStats = {}
-                for (statSlider of statSliders) {
-                    const statsliderID = statSlider.id
-                    console.log(statSlider)
+            function statSliderUpdate(stat) {
+                let statValue = Number(stat.value)
+                const statSliders = document.querySelector('.statSliderContainer').children;
+                //console.log(Array.from(statSliders).map(slider => Number(slider.value)))
+                const EVtotal_minus_stat = Math.sumPrecise(Array.from(statSliders).filter(slider => slider !== stat).map(slider => Number(slider.value))); //minus stat for calc
+                if (EVtotal_minus_stat + statValue > (MAX_EVs)) {
+                    console.log(EVtotal_minus_stat + statValue)
+                    stat.value = MAX_EVs - EVtotal_minus_stat
+                    statValue = Number(stat.value)
+                }
+                console.log('EV count: ',EVtotal_minus_stat)
 
-                    const statValue = document.querySelector(`#${statsliderID}_Value`)
-                    let newStatValue = 0
-                    if (statsliderID == 'hp') {
-                        newStatValue = hpStatCalc(+statValue.innerHTML,undefined,+statSlider.value,undefined)
-                    } else {
-                        newStatValue = statCalc(+statValue.innerHTML,undefined,+statSlider.value,undefined,undefined)
-                    }
-                    currentStats[statsliderID] = statSlider.value
-                    const TrueStat = document.querySelector(`#${statsliderID}_TrueValue`)
-                    TrueStat.innerHTML = newStatValue
-                };
+                const statloc = document.querySelector(`#${stat.id}_Value`);
+                //console.log('statvalue', statValue);
+                let newStatValue = 0;
+                if (stat.id == 'hp') {
+                    newStatValue = Math.floor(hpStatCalc(+statloc.innerHTML,undefined,+statValue,undefined));
+                } else {
+                    newStatValue = Math.floor(statCalc(+statloc.innerHTML,undefined,+statValue,undefined,undefined));
+                }
 
-                //updates session storage pokemon entry's ability
-                const pokemonEntry = document.querySelectorAll('.open')[1];
+                const TrueStat = document.querySelector(`#${stat.id}_TrueValue`)
+                TrueStat.innerHTML = newStatValue
+
+                //updates session storage pokemon entry's stats
+                const pokemonEntry = document.querySelector('.highlighted');
+                console.log(pokemonEntry)
+                let currentStats = {};
+                currentStats = pokemonEntry.entry.activeStats
+                currentStats[stat.id] = statValue
                 pokemonEntry.entry.activeStats = currentStats;
-                const locationID = (pokemonEntry.id.at(-7))
-                sessionStorage.setItem(`${locationID}`, JSON.stringify(pokemonEntry.entry));
+                updateStorage(pokemonEntry);
             };
 
         </script>

@@ -42,11 +42,11 @@
         <ul class="BattleContainer">
             
                 <li class="PSpriteA">
-                    <div id="slot2", class="entry", class="entryA" onclick="toSwap(slot2)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
-                    <div id="slot3", class="entry", class="entryA" onclick="toSwap(slot3)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
-                    <div id="slot4", class="entry", class="entryA" onclick="toSwap(slot4)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
-                    <div id="slot5", class="entry", class="entryA" onclick="toSwap(slot5)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
-                    <div id="slot6", class="entry", class="entryA" onclick="toSwap(slot6)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
+                    <div id="slot2", class="entry entryA", onclick="toSwap(slot2)"></div>
+                    <div id="slot3", class="entry entryA", onclick="toSwap(slot3)"></div>
+                    <div id="slot4", class="entry entryA", onclick="toSwap(slot4)"></div>
+                    <div id="slot5", class="entry entryA", onclick="toSwap(slot5)"></div>
+                    <div id="slot6", class="entry entryA", onclick="toSwap(slot6)"></div>
                         
                 </li>
 
@@ -61,11 +61,11 @@
                     </div>
                 </li>
 
-                <li class="ActiveSpriteA">
+                <li id="ActiveSpriteA">
                     <img class="ASprite" src="static/img/Pokeball.png" alt="Sprite">
                 </li>
 
-                <li class="ActiveSpriteE">
+                <li id="ActiveSpriteE">
                     <img class="ESprite" src="static/img/Pokeball.png" alt="Sprite">
                 </li>
 
@@ -81,11 +81,11 @@
                 </li>
                 
                 <li class="PSpriteE">
-                    <div id="slotE2", class="entry", class="entryE" onclick="toSwap(slotE2)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
-                    <div id="slotE3", class="entry", class="entryE" onclick="toSwap(slotE3)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
-                    <div id="slotE4", class="entry", class="entryE" onclick="toSwap(slotE4)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
-                    <div id="slotE5", class="entry", class="entryE" onclick="toSwap(slotE5)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
-                    <div id="slotE6", class="entry", class="entryE" onclick="toSwap(slotE6)"><img class="Sprite", id="img2", src=POKEBALL_IMG alt="Sprite"></div>
+                    <div id="slotE2", class="entry entryE" onclick="toSwap(slotE2)"></div>
+                    <div id="slotE3", class="entry entryE" onclick="toSwap(slotE3)"></div>
+                    <div id="slotE4", class="entry entryE" onclick="toSwap(slotE4)"></div>
+                    <div id="slotE5", class="entry entryE" onclick="toSwap(slotE5)"></div>
+                    <div id="slotE6", class="entry entryE" onclick="toSwap(slotE6)"></div>
                 </li>
             
         </ul>
@@ -105,6 +105,9 @@
 
         <script>
             console.log("ready to load .js")
+
+            console.log(document.querySelector('#slot2'))
+            console.log(POKEBALL_IMG)
 
             //index init for loading pokemon from session storage in order
             let index = 0
@@ -185,12 +188,12 @@
 
                 //unhighlights selected pokemon
                 try {
-                    const activePokemon = document.querySelector('#activePokemonHighlightA');
-                    activePokemon.setAttribute('id', 'activePokemonA');
+                    const activePokemon = document.querySelector('#ActiveSpriteA');
+                    activePokemon.classList.toggle('highlight', false)
                     const selectedPokemon = document.querySelector(`.activeEntry`);
-                    selectedPokemon.setAttribute('class', `entry`);
+                    selectedPokemon.classList.toggle('activeEntry', false)
                 } catch (error) {
-                    //console.log('no pokemon selected');
+                    console.log('no pokemon selected', error);
                 };
 
                 //highlights selected move
@@ -224,34 +227,33 @@
             };
 
             //adds pokemon data to each pokemon entry
-            function pokeAdd(element){
-                if(element == 'enemy') {
-                    if (index < TEAM_LIMIT) {
-                        index = TEAM_LIMIT
-                    }
-                }
-                //init pokmeon to add
-                const pokemon = pokeSearchList[0]
+            function pokeAdd(pokemon, idx){
+                //console.log(pokemon)
                 //create pokemon img element
                 const pokeImage = image(pokemon["name"])
-                pokeImage.entry = pokemon
+
+                if (idx > 6) {
+                    index = 6
+                }
 
                 if(index % 6 == 0) {
-                    if (element == 'enemy') {
-                        const ActiveEPkmon = document.querySelector(".ActiveSpriteE")
-                        pokeImage.setAttribute('id', 'activePokemon')
+                    if (idx > 6) {
+                        const ActiveEPkmon = document.querySelector("#ActiveSpriteE")
+                        pokeImage.setAttribute('class', 'activePokemon')
                         ActiveEPkmon.appendChild(pokeImage)
+                        ActiveEPkmon.entry = pokemon
                     } else {
-                        const ActivePkmon = document.querySelector(".ActiveSpriteA")
-                        pokeImage.setAttribute('id', 'activePokemon')
+                        const ActivePkmon = document.querySelector("#ActiveSpriteA")
+                        pokeImage.setAttribute('class', 'activePokemon')
                         ActivePkmon.appendChild(pokeImage)
+                        ActivePkmon.entry = pokemon
                     }
                 } else {
 
                 //main team locaiton
                 let mainArea
                 let teamArea
-                if (element == 'enemy') {
+                if (idx > 6) {
                     mainArea = document.querySelector(".PSpriteE")
                     teamArea = mainArea.querySelectorAll(".entry")
                 } else {
@@ -261,6 +263,7 @@
 
                 //attaches pokemon data/pic to entry
                 pokeImage.setAttribute('id', `teamid${index%6+1}`)
+                teamArea[index % 6 - 1].entry = pokemon
                 teamArea[index % 6 - 1].appendChild(pokeImage)
                 }
                 index += 1
@@ -268,34 +271,40 @@
         
             function activePokemonMoves() {
                 //grabs active pokemon and extracts pokemon entry
-                let activePokemonLoc = ''
-                if (activePokemonLoc = document.querySelector('#activePokemon') == null){
-                    activePokemonLoc = document.querySelector('#activePokemonHighlight')
-                } else {
-                    activePokemonLoc = document.querySelector('#activePokemon')
-                }
+                const activePokemonLoc = document.querySelector('#ActiveSpriteA')
                 const pokemonEntry = activePokemonLoc.entry
                 const pokemonMoves = document.querySelectorAll('.ActiveMoveA')
                 for (i = 0; i < MOVE_LIMIT; i++) {
                     pokemonMoves[i].innerHTML = `${pokemonEntry.selectedMoves[i]}`
                 }
+
+                //does the same for enemy active pokemon and extracts pokemon entry
+                const activeEPokemonLoc = document.querySelector('#ActiveSpriteE')
+                const pokemonEEntry = activeEPokemonLoc.entry
+                const pokemonEMoves = document.querySelectorAll('.ActiveMoveE')
+                console.log(`${pokemonEEntry.selectedMoves}`)
+                for (j = 0; j < MOVE_LIMIT; j++) {
+                    pokemonEMoves[j].innerHTML = `${pokemonEEntry.selectedMoves[j]}`
+                }
             }
 
             function toSwap(toSwap) {
                 //grabs pokemon to swap
+                //console.log(toSwap)
 
                 //grabs active pokemon
                 let activePokemonloc = ''
-                if (activePokemonloc = document.querySelector('#activePokemon') == null){
-                    activePokemonloc = document.querySelector('#activePokemonHighlight')
+                if (toSwap.id.includes('E')) {
+                    activePokemonloc = document.querySelector('#ActiveSpriteE')
                 } else {
-                    activePokemonloc = document.querySelector('#activePokemon')
+                    activePokemonloc = document.querySelector('#ActiveSpriteA')
                 }
+                console.log(activePokemonloc)
 
                 //unhighlights old pokemon if already chosen previously
                 try {
                     const activeEntry = document.querySelector('.activeEntry')
-                    activeEntry.setAttribute('class','entry')
+                    activeEntry.classList.toggle('activeEntry')
                 } catch (error) {
                 }
 
@@ -307,8 +316,8 @@
                 } catch (error) {
                 }
 
-                activePokemonloc.setAttribute('id','activePokemonHighlight')
-                toSwap.setAttribute('class', `activeEntry`)
+                activePokemonloc.classList.toggle('highlight', true) //true makes it only toggle on
+                toSwap.classList.toggle('activeEntry')
             }
 
             function turn() {
@@ -336,10 +345,14 @@
                 // };
                 //determines if swapping
                 
+                //swaping
                 try {
                     //find DOM element nodes
-                    const activePokemon = document.querySelector('#activePokemonHighlight');
-                    const selectedPokemon = document.querySelector(`.activeEntry`).childNodes[1];
+                    const activePokemon = document.querySelector('.highlight');
+                    console.log(document.querySelector(`.activeEntry`))
+                    const selectedPokemon = document.querySelector(`.activeEntry`);
+
+                    console.log(activePokemon, selectedPokemon)
 
                     //peel entries
                     const activeEntry = activePokemon.entry
@@ -355,7 +368,7 @@
 
                     activePokemonMoves();
                 } catch (error) {
-                    console.log('not swaping')
+                    console.log('not swaping', error)
                 };
 
             }

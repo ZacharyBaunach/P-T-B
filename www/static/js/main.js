@@ -4,6 +4,8 @@ console.log("main.js loaded - edit me in www/static/js/main.js");
 // TEAM_LIMIT = max team members, MOVE_LIMIT = max moves
 const TEAM_LIMIT = 6
 const MOVE_LIMIT = 4
+const MAX_EVs = 510
+const MAx_EVs_per_move = 252
 const POKEBALL_IMG = "static/img/Pokeball.png"
 // list of pokemon to add (for adding session storage)
 let pokeSearchList = []
@@ -39,16 +41,8 @@ document.addEventListener("load", findRandPKM(randomPokemon))
 async function loadTeam() {
     for (let p = 1; p <= TEAM_LIMIT*2; p++) {
         if (sessionStorage[p]){
-            pokeSearchList.push(JSON.parse(sessionStorage.getItem(p)))
             console.log(`loading index ${p}`)
-            team = ''
-            if (p <= TEAM_LIMIT) {
-                team = 'enemy'
-            } else {
-                'user'
-            }
-            pokeAdd(team)
-            pokeSearchList.pop()
+            pokeAdd(JSON.parse(sessionStorage.getItem(p)), p)
         }   else {
             console.log(`empty session storage of index ${p}`)
         }
@@ -66,6 +60,16 @@ function image(name){
     return pokeImage
 }
 
+// update session storage
+function updateStorage(entryLocation) {
+    let locationID = (entryLocation.id.at(-1))
+    //console.log('locationID: ', locationID)
+    if (entryLocation.id.includes('enemy')) {
+        locationID = String(Number(entryLocation.id.at(-1))+6)
+    }
+    sessionStorage.setItem(`${locationID}`, JSON.stringify(entryLocation.entry));
+                
+}
 
 // Stat Calc for hp
 function hpStatCalc(baseVal, IV = 0, EV = 0, level = 50) {
