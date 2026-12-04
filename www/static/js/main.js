@@ -26,13 +26,13 @@ document.addEventListener("load", findRandPKM(randomPokemon))
         function findRandPKM(randID){
 
             // grab template container
-            const templateContainer = document.querySelector('.homepagePokemon')
+            const templateContainer = document.querySelector('.homepagePokemon');
 
             //Create a link to the proper page
-            const template = document.createElement('a')
-            template.setAttribute('href', `Pokemon/${randID+1}`)
-            template.className='pokemonImageLink'
-        }
+            const template = document.createElement('a');
+            template.setAttribute('href', `Pokemon/${randID+1}`);
+            template.className='pokemonImageLink';
+        };
 
 // ---- RESTORE SAVED TEAM ----
 //checks sessionStorage and loads in 'saved' team
@@ -41,43 +41,74 @@ document.addEventListener("load", findRandPKM(randomPokemon))
 async function loadTeam() {
     for (let p = 1; p <= TEAM_LIMIT*2; p++) {
         if (sessionStorage[p]){
-            console.log(`loading index ${p}`)
-            pokeAdd(JSON.parse(sessionStorage.getItem(p)), p)
+            console.log(`loading index ${p}`);
+            pokeAdd(JSON.parse(sessionStorage.getItem(p)), p);
         }   else {
-            console.log(`empty session storage of index ${p}`)
-        }
-    }
-}
+            console.log(`empty session storage of index ${p}`);
+        };
+    };
+};
 
 
 
 // creates img DOM element given pokemon name
-function image(name){
-    const pokeImage = document.createElement('img')
-    pokeImage.setAttribute('src', `static/img/pokemon_collection/${name}.webp`)
-    pokeImage.setAttribute('alt', `${name} sprite`)
-    pokeImage.setAttribute('class', 'pokeSprite')
-    return pokeImage
-}
+function image(name, tag = ''){
+    //console.log('image generating')
+    const pokeImage = document.createElement('img');
+    pokeImage.setAttribute('src', `${tag}static/img/pokemon_collection/${name}.webp`);
+    pokeImage.setAttribute('alt', `${name} sprite`);
+    pokeImage.setAttribute('class', 'pokeSprite');
+    //console.log(pokeImage)
+    return pokeImage;
+};
 
 // update session storage
 function updateStorage(entryLocation) {
-    let locationID = (entryLocation.id.at(-1))
+    let locationID = (entryLocation.id.at(-1));
     //console.log('locationID: ', locationID)
     if (entryLocation.id.includes('enemy')) {
-        locationID = String(Number(entryLocation.id.at(-1))+6)
-    }
+        locationID = String(Number(entryLocation.id.at(-1))+6);
+    };
     sessionStorage.setItem(`${locationID}`, JSON.stringify(entryLocation.entry));
-                
-}
+};
 
 // Stat Calc for hp
 function hpStatCalc(baseVal, IV = 0, EV = 0, level = 50) {
-    const actualVal = ((2*baseVal + IV + EV/4)*level)/100+level+10
-    return actualVal
-}
+    const actualVal = ((2*baseVal + IV + EV/4)*level)/100+level+10;
+    return actualVal;
+};
 // Stat Calc for atk, def, spa, spd, spe
 function statCalc(baseVal, IV = 0, EV = 0, level = 50, nature = 1) {
-    const actualVal = (((2*baseVal + IV + EV/4)*level)/100+5) * nature
-    return actualVal
+    const actualVal = (((2*baseVal + IV + EV/4)*level)/100+5) * nature;
+    return actualVal;
+};
+
+function callTeam(team) {
+
+    const selectionBox = document.createElement('div');
+    selectionBox.id = `${team}SelectionBox`;
+    const teamContainer = document.createElement('div');
+    teamContainer.className = teamContainer;
+    for (i = 1; i<=TEAM_LIMIT; i++) {
+        const entry = document.createElement('div')
+        entry.id = `${team}${i}`;
+        entry.className = 'entry';
+        // entry.popovertarget="pokemonPopup";
+        // entry.popovertargetaction="show";
+        teamContainer.appendChild(entry);
+    }
+    selectionBox.appendChild(teamContainer)
+    
+    const loc = document.querySelector('#pokemonPopup')
+    loc.appendChild(selectionBox)
+}
+
+function highlight(DOMelement) {
+    try{
+    const previous = document.querySelector('.highlighted')
+    previous.classList.toggle('highlighted', false)
+    } catch(error) {
+        console.log('no previous selected')
+    }
+    DOMelement.classList.toggle('highlighted', true)
 }

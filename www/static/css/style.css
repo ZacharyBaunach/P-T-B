@@ -31,6 +31,12 @@ h1,h2,h3,h4,h5,h6 {
     color: #ff2c2c;
 }
 
+button {
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
 /* Centers main page titles */
 .pageTitle{
     text-align: center;
@@ -251,38 +257,19 @@ img.site-logo {
     /* Buttons to add pokemon to team from stats page */
 #addFromStats{
     display: flex;
-
     list-style-type: none;
-
     flex-direction: row;
+    justify-content: space-between;
+    padding: 0px;
 }
 
-#addToAllyFromStats{
+#addToEnemyFromStats, #addToAllyFromStats{
     display: flex;
-
     padding: 15px;
-
-    margin-right: 100px;
-
     border: 5px solid #222;
-
     border-radius: 60px;
-
     cursor: pointer;
-}
-
-#addToEnemyFromStats{
-    display: flex;
-
-    padding: 15px;
-
-    margin-left: 100px;
-
-    border: 5px solid #222;
-
-    border-radius: 60px;
-
-    cursor: pointer;
+    background-color: #84dbf0;
 }
    /* Sizing for Pokemon Images on Template stat pages */
 .pokemonTemplateImage{
@@ -562,7 +549,7 @@ img.site-logo {
 #teamBox {
     padding: 0px;
     margin-bottom: 0px;
-    display: flex;
+    display: inline-flex;
     background: rgb(220, 220, 220);
     justify-content: flex-start;
     border: 3px solid #222;
@@ -583,7 +570,7 @@ img.site-logo {
 }
 
 /* Popup container box styling */
-#selectionBox{
+#selectionBox, #pokeEntrySelectionBox, #enemypokeEntrySelectionBox{
     border: 5px solid #222;
     padding: 15px;
     list-style-type: none;

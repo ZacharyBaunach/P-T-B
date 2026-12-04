@@ -9,11 +9,13 @@
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
         <meta name="viewport" content="width=device-width">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
     </head>
 
     <a href="/ptb.html"> 
             <img src="/static/img/Logo.png" alt="Logo" class="site-logo" >
     </a>
+
 
     <div class="pageBox">
         <body>
@@ -22,13 +24,13 @@
             </header>
 
             <ul id="addFromStats">
-                <li id="addToAllyFromStats">
+                <button id="addToAllyFromStats", popovertarget="pokemonPopup", popovertargetaction="show",>
                     Add to your team
-                </li>
+                </button>
 
-                <li id="addToEnemyFromStats">
+                <button id="addToEnemyFromStats", popovertarget="enemypokemonPopup", popovertargetaction="show",>
                     Add to enemy team
-                </li>
+                </button>
             </ul>
 
             <ul class="profileCard">
@@ -90,7 +92,82 @@
                 </a>
             </ul>
 
+            <div popover id="pokemonPopup">
+
+                <p id="popupText">Your Team</p>
+                <ul class="teamContainer" id="teambox">
+
+                <!-- Team slots: each button adds the selected pokemon to the team -->
+                <!-- Slots -->
+                <button id="pokeEntry1", class="entry", onclick="pokeAdd(pokeEntry1, {{pokedex}})"></button>
+
+                <button id="pokeEntry2", class="entry", onclick="pokeAdd(pokeEntry2, {{pokedex}})"></button>
+
+                <button id="pokeEntry3", class="entry", onclick="pokeAdd(pokeEntry3, {{pokedex}})"></button>
+
+                <button id="pokeEntry4", class="entry", onclick="pokeAdd(pokeEntry4, {{pokedex}})"></button>
+
+                <button id="pokeEntry5", class="entry", onclick="pokeAdd(pokeEntry5, {{pokedex}})"></button>
+
+                <button id="pokeEntry6", class="entry", onclick="pokeAdd(pokeEntry6, {{pokedex}})"></button>
+            </ul>
+            </div>
+
+            <div popover id="enemypokemonPopup">
+
+                <p id="popupText">Enemy Team</p>
+                <ul class="enemyTeamContainer" id="enemyTeamBox">
+
+                <!-- Team slots: each button opens the popup (popovertarget) -->
+                <!-- Slots -->
+                <button id="enemypokeEntry1", class="entry", onclick="pokeAdd(enemypokeEntry1, {{pokedex}})"></button>
+
+                <button id="enemypokeEntry2", class="entry", onclick="pokeAdd(enemypokeEntry2, {{pokedex}})"></button>
+
+                <button id="enemypokeEntry3", class="entry", onclick="pokeAdd(enemypokeEntry3, {{pokedex}})"></button>
+
+                <button id="enemypokeEntry4", class="entry", onclick="pokeAdd(enemypokeEntry4, {{pokedex}})"></button>
+
+                <button id="enemypokeEntry5", class="entry", onclick="pokeAdd(enemypokeEntry5, {{pokedex}})"></button>
+
+                <button id="enemypokeEntry6", class="entry", onclick="pokeAdd(enemypokeEntry6, {{pokedex}})"></button>
+            </ul>
+            </div>
+
+            <script src="/static/js/main.js"> </script>
+            <script>
+            //function if additional js action needed on page TODO:
+            console.log('functions loaded');
+            async function pageLoad() {
+                loadTeam();
+            };
+
+            //adds pokemon to chosen team from template
+            function pokeAdd(pokedex, DOMelement) {
+
+                //checks if DOMelement is string -> loading team in from session storage
+                //and string # is location to add.
+                if (Number.isInteger(DOMelement)) {
+                    console.log('entry num: ', DOMelement)
+                    DOMelement = document.querySelectorAll('.entry')[DOMelement-1]
+                } else {
+                    highlight(DOMelement);
+                }
+
+                //creates and appends image to popup (while attaching pokedex to image)
+                const Pimage = document.createElement('img');
+                Pimage.src ="/static/img/pokemon_collection/{{ pokedex['name'] }}.webp";
+                Pimage.className = 'pokeSprite'
+                DOMelement.innerHTML = '';
+                DOMelement.entry = pokedex;
+                DOMelement.appendChild(Pimage);
+                console.log(DOMelement);
+                //updates stored team
+                updateStorage(DOMelement);
+            };
+            </script>
         </body>
     </div>
+
 </html>
 </html>
