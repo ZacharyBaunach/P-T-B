@@ -147,6 +147,10 @@
             <p id="enemypopupText">Enemy Team Popup</p>
         </div>
 
+        <ul id = randomPokemonList>
+            
+        </ul>
+
         <p>
             Jump to a generation.
         </p>
@@ -191,11 +195,7 @@
 
         </ul>
 
-        <ul>
-            <li onclick = "findRandPKM(randomPokemon)">
-                See a Random Pokemon
-            </li>
-        </ul>
+        
 
 
         <!-- POKEMON GALLERY -->
@@ -394,16 +394,16 @@
 
             
 
-            //Set loadMorePokemon variable to the first pokemon after initial load
-            loadMorePokemon = startingPkm;
-            
-            //Deloads current pokemon on page
-            deloadPokemon()
+                //Set loadMorePokemon variable to the first pokemon after initial load
+                loadMorePokemon = startingPkm;
+                
+                //Deloads current pokemon on page
+                deloadPokemon()
             
 
-            //Load first 15 Pokemon of selected generation
+                //Load first 15 Pokemon of selected generation
 
-            // create pokmon templete images/call buttons
+                // create pokmon templete images/call buttons
                 // grab template container
                 const templateContainer = document.querySelector('.homepagePokemon')
                 // create entrys

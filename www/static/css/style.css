@@ -136,6 +136,34 @@ img.site-logo {
 } */
 
 /* ==========================================================================
+   Random Pokemon
+   ========================================================================== */
+
+#randomPokemonList{
+    list-style-type: none;
+    padding: 0px;
+    margin-left: 200px;
+    margin-right: 200px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.randomPokemonButton{
+    display: flex;
+    padding: 15px;
+    border: 5px solid #222;
+    border-radius: 60px;
+    align-items: center;
+    background-color: #84dbf0;
+    text-decoration: none;
+    justify-content: center;
+}
+
+:hover.randomPokemonButton{
+    background-color: #65cbe4;
+}
+
+/* ==========================================================================
    Generation Filter
    ========================================================================== */
 
@@ -392,7 +420,6 @@ img.site-logo {
 
 :hover.selectedMove{
     cursor: default;
-    outline:5px solid #ff2c2c;
 }
 
 /* Main action button used to trigger turn execution */
