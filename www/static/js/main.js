@@ -110,7 +110,8 @@ function highlight(DOMelement) {
     const previous = document.querySelector('.highlighted')
     previous.classList.toggle('highlighted', false)
     } catch(error) {
-        console.log('no previous selected')
+        console.log('no previous selected', error)
+        console.log(DOMelement)
     }
     DOMelement.classList.toggle('highlighted', true)
 }

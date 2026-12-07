@@ -99,17 +99,17 @@
 
                 <!-- Team slots: each button adds the selected pokemon to the team -->
                 <!-- Slots -->
-                <button id="pokeEntry1", class="entry", onclick="pokeAdd(pokeEntry1, {{pokedex}})"></button>
+                <button id="pokeEntry1", class="entry", onclick="pokeAdd({{pokedex}}, pokeEntry1)"></button>
 
-                <button id="pokeEntry2", class="entry", onclick="pokeAdd(pokeEntry2, {{pokedex}})"></button>
+                <button id="pokeEntry2", class="entry", onclick="pokeAdd({{pokedex}}, pokeEntry2)"></button>
 
-                <button id="pokeEntry3", class="entry", onclick="pokeAdd(pokeEntry3, {{pokedex}})"></button>
+                <button id="pokeEntry3", class="entry", onclick="pokeAdd({{pokedex}}, pokeEntry3)"></button>
 
-                <button id="pokeEntry4", class="entry", onclick="pokeAdd(pokeEntry4, {{pokedex}})"></button>
+                <button id="pokeEntry4", class="entry", onclick="pokeAdd({{pokedex}}, pokeEntry4)"></button>
 
-                <button id="pokeEntry5", class="entry", onclick="pokeAdd(pokeEntry5, {{pokedex}})"></button>
+                <button id="pokeEntry5", class="entry", onclick="pokeAdd({{pokedex}}, pokeEntry5)"></button>
 
-                <button id="pokeEntry6", class="entry", onclick="pokeAdd(pokeEntry6, {{pokedex}})"></button>
+                <button id="pokeEntry6", class="entry", onclick="pokeAdd({{pokedex}}, pokeEntry6)"></button>
             </ul>
             </div>
 
@@ -120,17 +120,17 @@
 
                 <!-- Team slots: each button opens the popup (popovertarget) -->
                 <!-- Slots -->
-                <button id="enemypokeEntry1", class="entry", onclick="pokeAdd(enemypokeEntry1, {{pokedex}})"></button>
+                <button id="enemypokeEntry1", class="entry", onclick="pokeAdd({{pokedex}}, enemypokeEntry1)"></button>
 
-                <button id="enemypokeEntry2", class="entry", onclick="pokeAdd(enemypokeEntry2, {{pokedex}})"></button>
+                <button id="enemypokeEntry2", class="entry", onclick="pokeAdd({{pokedex}}, enemypokeEntry2)"></button>
 
-                <button id="enemypokeEntry3", class="entry", onclick="pokeAdd(enemypokeEntry3, {{pokedex}})"></button>
+                <button id="enemypokeEntry3", class="entry", onclick="pokeAdd({{pokedex}}, enemypokeEntry3)"></button>
 
-                <button id="enemypokeEntry4", class="entry", onclick="pokeAdd(enemypokeEntry4, {{pokedex}})"></button>
+                <button id="enemypokeEntry4", class="entry", onclick="pokeAdd({{pokedex}}, enemypokeEntry4)"></button>
 
-                <button id="enemypokeEntry5", class="entry", onclick="pokeAdd(enemypokeEntry5, {{pokedex}})"></button>
+                <button id="enemypokeEntry5", class="entry", onclick="pokeAdd({{pokedex}}, enemypokeEntry5)"></button>
 
-                <button id="enemypokeEntry6", class="entry", onclick="pokeAdd(enemypokeEntry6, {{pokedex}})"></button>
+                <button id="enemypokeEntry6", class="entry", onclick="pokeAdd({{pokedex}}, enemypokeEntry6)"></button>
             </ul>
             </div>
 
@@ -143,7 +143,8 @@
             };
 
             //adds pokemon to chosen team from template
-            function pokeAdd(pokedex, DOMelement) {
+            function pokeAdd(pokeEntry, DOMelement) {
+                console.log('Adding Pokemon: ', pokeEntry)
 
                 //checks if DOMelement is string -> loading team in from session storage
                 //and string # is location to add.
@@ -156,10 +157,10 @@
 
                 //creates and appends image to popup (while attaching pokedex to image)
                 const Pimage = document.createElement('img');
-                Pimage.src ="/static/img/pokemon_collection/{{ pokedex['name'] }}.webp";
+                Pimage.src =`/static/img/pokemon_collection/${pokeEntry['name']}.webp`;
                 Pimage.className = 'pokeSprite'
                 DOMelement.innerHTML = '';
-                DOMelement.entry = pokedex;
+                DOMelement.entry = pokeEntry;
                 DOMelement.appendChild(Pimage);
                 console.log(DOMelement);
                 //updates stored team
