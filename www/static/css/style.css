@@ -140,6 +140,7 @@ img.site-logo {
    ========================================================================== */
 
 #randomPokemonList{
+    display: flex;
     list-style-type: none;
     padding: 0px;
     margin-left: 200px;
@@ -712,6 +713,13 @@ img.site-logo {
 /* Spacing and layout rules for mobile navigation links */
 .nav_link{
     padding: 20px;
+    justify-content: center;
+}
+
+/* Spacing and layout rules for random button */
+#randomPokemonList{
+    margin-left: 0px;
+    margin-right: 0px;
     justify-content: center;
 }
 
