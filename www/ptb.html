@@ -621,6 +621,14 @@
                 baseEntry.innerHTML = ''
                 popupEntry.innerHTML = ''
                 baseEntry.entry = pokemon
+                //adds zerod active stats (EVs) if new addition
+                if (!baseEntry.entry.activeStats) {
+                    console.log('pokemon without .activeStats: ', pokemon)
+                    baseEntry.entry.activeStats = {"hp":0, "atk":0,"def":0, "spa":0, "spd":0, "spe":0}
+                } else {
+                    console.log('no activestats?')
+                };
+
                 baseEntry.appendChild(pokeImage)
                 popupEntry.appendChild(image(name))
 
