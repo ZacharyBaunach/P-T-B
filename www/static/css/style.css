@@ -246,6 +246,20 @@ img.site-logo {
     display: none;
 }
 
+.randomizePokemonButton{
+    display: flex;
+    margin-right: 500px;
+    padding: 15px;
+    border: 5px solid #222;
+    border-radius: 60px;
+
+}
+
+:hover.randomizePokemonButton{
+    cursor: pointer;
+    outline: #ffffff solid 5px;
+}
+
 /* search dropdown sytle */
 .resultsContainer {
     background: rgb(220, 220, 220);
@@ -721,6 +735,10 @@ img.site-logo {
     margin-left: 0px;
     margin-right: 0px;
     justify-content: center;
+}
+
+.randomizePokemonButton{
+    margin-right:0px;
 }
 
 /* Removes margins from load pokemon button */

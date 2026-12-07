@@ -87,7 +87,7 @@
 
             <p>Your Team:</p>
 
-            <p onclick="randomizeTeam(1)">Randomize Team</p>
+            <p class="randomizePokemonButton" onclick="randomizeTeam(1)">Randomize Team</p>
 
             <ul class="teamContainer">
 
@@ -110,7 +110,7 @@
 
             <p>Enemy Team:</p>
 
-            <p onclick="randomizeTeam(7)">Randomize Team</p>
+            <p class="randomizePokemonButton" onclick="randomizeTeam(7)">Randomize Team</p>
 
             <ul class="enemyTeamContainer">
 
@@ -685,7 +685,7 @@
                     }
                 } catch (error){
                     console.log(error)
-                }
+                };
                 
 
                 //display pokemon data
@@ -914,7 +914,10 @@
             // Event function to be attached to statSliders to update saved EV count and reflect on actual stat values.
             function statSliderUpdate(stat) {
                 let statValue = Number(stat.value)
-                const statSliders = document.querySelector('.statSliderContainer').children;
+                const loc = document.querySelector(`#${stat.offsetParent.id}`)
+                const statSliders = loc.querySelector(`.statSliderContainer`).children
+                //const statSliders = loc.querySelector(`.statSliderContainer`)
+                console.log(statSliders)
                 //console.log(Array.from(statSliders).map(slider => Number(slider.value)))
                 const EVtotal_minus_stat = Math.sumPrecise(Array.from(statSliders).filter(slider => slider !== stat).map(slider => Number(slider.value))); //minus stat for calc
                 if (EVtotal_minus_stat + statValue > (MAX_EVs)) {
@@ -922,26 +925,33 @@
                     stat.value = MAX_EVs - EVtotal_minus_stat
                     statValue = Number(stat.value)
                 }
-                console.log('EV count: ',EVtotal_minus_stat)
+                console.log('EV count: ', EVtotal_minus_stat)
 
-                const statloc = document.querySelector(`#${stat.id}_Value`);
+                const statloc = loc.querySelector(`#${stat.id}_Value`);
+                console.log(statloc)
                 //console.log('statvalue', statValue);
                 let newStatValue = 0;
                 if (stat.id == 'hp') {
                     newStatValue = Math.floor(hpStatCalc(+statloc.innerHTML,undefined,+statValue,undefined));
                 } else {
                     newStatValue = Math.floor(statCalc(+statloc.innerHTML,undefined,+statValue,undefined,undefined));
-                }
-
-                const TrueStat = document.querySelector(`#${stat.id}_TrueValue`)
-                TrueStat.innerHTML = newStatValue
+                };
+                console.log('newStatValue: ', newStatValue)
+                const TrueStat = loc.querySelector(`#${stat.id}_TrueValue`);
+                TrueStat.innerHTML = newStatValue;
 
                 //updates session storage pokemon entry's stats
                 const pokemonEntry = document.querySelector('.highlighted');
-                console.log(pokemonEntry)
+                console.log(pokemonEntry);
                 let currentStats = {};
-                currentStats = pokemonEntry.entry.activeStats
-                currentStats[stat.id] = statValue
+                if (pokemonEntry.entry.activeStats) {
+                    currentStats = pokemonEntry.entry.activeStats
+                    console.log(currentStats)
+                    currentStats[stat.id] = statValue;
+                } else {
+                    currentStats = {"hp":0, "atk":0,"def":0, "spa":0, "spd":0, "spe":0}
+                }
+
                 pokemonEntry.entry.activeStats = currentStats;
                 updateStorage(pokemonEntry);
             };
