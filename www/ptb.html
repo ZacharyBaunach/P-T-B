@@ -87,6 +87,8 @@
 
             <p>Your Team:</p>
 
+            <p onclick="randomizeTeam(1)">Randomize Team</p>
+
             <ul class="teamContainer">
 
                 <!-- Team slots: each button opens the popup (popovertarget) -->
@@ -102,9 +104,13 @@
                 <button id="pokeEntry5", class="entry", popovertarget="pokemonPopup", popovertargetaction="show", onclick="displayEntry(pokeEntry5)"></button>
 
                 <button id="pokeEntry6", class="entry", popovertarget="pokemonPopup", popovertargetaction="show", onclick="displayEntry(pokeEntry6)"></button>
+            
+                
             </ul>
 
             <p>Enemy Team:</p>
+
+            <p onclick="randomizeTeam(7)">Randomize Team</p>
 
             <ul class="enemyTeamContainer">
 
@@ -424,9 +430,6 @@
                 
         }
 
-        //////////////////////////////////////////////////////////////////////////
-        //Random Pokemon Load
-        //////////////////////////////////////////////////////////////////////////
 
 
         //////////////////////////////////////////////////////////////////////////
@@ -557,6 +560,17 @@
                 enemyEditbox.setAttribute('id', 'enemyeditBox');
                 enemyTeambox.appendChild(enemyEditbox);
             };
+
+            //Randomizes the pokemon in either your team or enemy team
+            function randomizeTeam(startingPosition){
+
+                const finalPosition = startingPosition+6
+                for (let i = startingPosition; i < finalPosition; i++){
+                    let randomPokemon = Math.floor(Math.random()* (647-1))
+                    pokeAdd(pokeData[randomPokemon], i)
+
+                }
+            }
 
             // ---- SEARCH ----
             //search funtion
