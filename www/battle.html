@@ -112,11 +112,11 @@
             async function pageLoad() {
                 await loadTeam();
                 activePokemonMoves();
-                attachEvents();
+                displayHealth();
             };
-            
-            function attachEvents() {
 
+            function displayHealth() {
+                
             }
 
 
@@ -238,12 +238,14 @@
                         const ActiveEPkmon = document.querySelector("#ActiveSpriteE")
                         pokeImage.setAttribute('class', 'activePokemon')
                         pokeImage.entry = pokemon
+                        pokeImage.entry.currentHP =  Math.floor(hpStatCalc(+pokeImage.entry.baseStats.hp,undefined,+pokeImage.entry.activeStats.hp,undefined));
                         ActiveEPkmon.appendChild(pokeImage)
                         
                     } else {
                         const ActivePkmon = document.querySelector("#ActiveSpriteA")
                         pokeImage.setAttribute('class', 'activePokemon')
                         pokeImage.entry = pokemon
+                        pokeImage.entry.currentHP =  Math.floor(hpStatCalc(+pokeImage.entry.baseStats.hp,undefined,+pokeImage.entry.activeStats.hp,undefined));
                         ActivePkmon.appendChild(pokeImage)
                         console.log(ActivePkmon)
                     }
@@ -263,6 +265,7 @@
                 //attaches pokemon data/pic to entry
                 pokeImage.setAttribute('id', `teamid${index%6+1}`)
                 pokeImage.entry = pokemon
+                pokeImage.entry.currentHP =  Math.floor(hpStatCalc(+pokeImage.entry.baseStats.hp,undefined,+pokeImage.entry.activeStats.hp,undefined));
                 console.log(pokeImage)
                 teamArea[index % 6 - 1].appendChild(pokeImage)
                 }
@@ -380,7 +383,7 @@
 
                     activePokemonMoves();
                 } catch (error) {
-                    //console.log('not swaping', error)
+                    console.log('not swaping team')//, error)
                 };
 
                 //swaping enemy team
@@ -405,7 +408,7 @@
 
                     activePokemonMoves();
                 } catch (error) {
-                    //console.log('not swaping', error)
+                    console.log('not swaping enemy team')//, error)
                 };
 
             }
