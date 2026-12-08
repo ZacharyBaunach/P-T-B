@@ -106,7 +106,7 @@ function statCalc(baseVal, IV = 0, EV = 0, level = 50, nature = 1) {
 };
 
 function damageCalc (power, attackStat, defStat, level = 50, STAB = 1) {
-    console.log('rand: ', (Math.random() * (1 - 0.85) + 0.85))
+    //console.log('rand: ', (Math.random() * (1 - 0.85) + 0.85))
     const damage = (((((2 * level) + 2) * power * (attackStat/defStat))/50)+2) * (Math.random() * (1 - 0.85) + 0.85) * STAB
     return damage;
 }
