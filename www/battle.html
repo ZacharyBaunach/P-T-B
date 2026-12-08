@@ -446,10 +446,20 @@
                                'pokeE' : Math.floor(statCalc(+opponentEntry.entry.baseStats.spe,undefined,+opponentEntry.entry.activeStats.spe,undefined))}
                 const sortedSpeeds = Object.entries(speeds).sort((a, b) => b[1] - a[1]);
                 //grab selected moves if possible
-                const selectedMoves = document.querySelectorAll('.selectedMove')
-                console.log(selectedMoves)
-                for (move of selectedMoves) {
-                    console.log(move)
+                const selectedMoves = Array.from(document.querySelectorAll('.selectedMove'));
+                selectedMoves.sort((a, b) => {
+                    const priorityA = Number(a.move?.priority) || 0;
+                    const priorityB = Number(b.move?.priority) || 0;
+                    return priorityB - priorityA;
+                });
+                console.log('selected moves: ', selectedMoves)
+                for (const move of selectedMoves) {
+                    //text box locator and creator
+                    const textBox = document.querySelector('.BattleWindowContainer')
+                    const text = document.createElement('p')
+
+                    console.log('move', move)
+                    const moveData = move.move;
                     //check if Player or Enemy move
                     let base = ''
                     let op = ''
@@ -460,6 +470,21 @@
                     } else {
                         base = opponentEntry
                         op = pokemonEntry
+                    }
+                    //special check for cetain moves
+                    if (move.innerHTML == 'protect') {
+                        console.log('protect activate')
+                        base.entry.invulFlag = true
+                        text.innerHTML = `${base.entry.name} uses protect`
+                        textBox.appendChild(text)
+                        continue //add inval
+                    } else if (op.entry.invulFlag == true) {
+                        text.innerHTML = `${base.entry.name} uses ${move.innerHTML}, ${op.entry.name} was protected`
+                        textBox.appendChild(text)
+                        continue //exit move (invul)
+                    }
+                    if (op.entry.currentHP-damage <= 0) {
+                        text.innerHTML = `${base.entry.name} uses ${move.innerHTML} knocking ${op.entry.name} out`
                     }
                     //check if move will use atk/def or spa/spd for calc
                     let attStat = 0
@@ -476,30 +501,28 @@
                     //check move if STAB (Same Type Attack Bonus)
                     let STAB = 1
                     const type = base.entry.types
-                    if ((type.map(str => str.toLowerCase())).includes(move.move.type)) {
+                    if ((type.map(str => str.toLowerCase())).includes(moveData.type)) {
                         STAB = 1.5
                     }
-                    const damage = Math.floor(damageCalc(move.move.base_power, attStat, defStat, STAB))
+                    const damage = Math.floor(damageCalc(moveData.base_power, attStat, defStat, STAB))
                     console.log('damage', damage)
                     console.log(move.innerHTML)
                     
                     //battle message
-                    const textBox = document.querySelector('.BattleWindowContainer')
-                    const text = document.createElement('p')
                     if (op.entry.currentHP-damage <= 0) {
                         text.innerHTML = `${base.entry.name} uses ${move.innerHTML} knocking ${op.entry.name} out`
                     } else {
-                    text.innerHTML = `${base.entry.name} uses ${move.innerHTML} dealing ${Math.floor(damage)} damage (${op.entry.name} Health: ${op.entry.currentHP} HP ->${op.entry.currentHP-damage} HP)`
+                        text.innerHTML = `${base.entry.name} uses ${move.innerHTML} dealing ${Math.floor(damage)} damage (${op.entry.name} Health: ${op.entry.currentHP} HP ->${op.entry.currentHP-damage} HP)`
                     }
                     textBox.appendChild(text)
 
                     //update health
                     op.entry.currentHP = op.entry.currentHP - damage
                 }
-                const textBox = document.querySelector('.BattleWindowContainer')
-                const text = document.createElement('p')
-                text.innerHTML = '-----'
-                textBox.appendChild(text)
+                const textBoxEnd = document.querySelector('.BattleWindowContainer')
+                const textEnd = document.createElement('p')
+                textEnd.innerHTML = '-----'
+                textBoxEnd.appendChild(textEnd)
 
             }
 
