@@ -487,9 +487,6 @@
                         textBox.appendChild(text)
                         continue //exit move (invul)
                     }
-                    if (op.entry.currentHP-damage <= 0) {
-                        text.innerHTML = `${base.entry.name} uses ${move.innerHTML} knocking ${op.entry.name} out`
-                    }
                     //check if move will use atk/def or spa/spd for calc
                     let attStat = 0
                     let defStat = 0
@@ -511,6 +508,12 @@
                     const damage = Math.floor(damageCalc(moveData.base_power, attStat, defStat, STAB))
                     console.log('damage', damage)
                     console.log(move.innerHTML)
+
+                    if (op.entry.currentHP-damage <= 0) {
+                        text.innerHTML = `${base.entry.name} uses ${move.innerHTML} knocking ${op.entry.name} out`
+                        textBox.appendChild(text)
+                        return //exits if op knocked out (no other move)
+                    }
                     
                     //battle message
                     if (op.entry.currentHP-damage <= 0) {
