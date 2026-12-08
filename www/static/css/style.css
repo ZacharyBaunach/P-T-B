@@ -12,6 +12,8 @@
 /* Global body styling including max-width, center alignment, and background image setup */
 body {
     font-family: "Press Start 2P", system-ui;
+    font-size: 0.75rem;
+    line-height: 1.7;
     max-width: 1000px;
     margin: 4rem auto;
     padding: 0 1rem;
@@ -29,10 +31,16 @@ body {
 /* Standard heading color override across all levels */
 h1,h2,h3,h4,h5,h6 {
     color: #ff2c2c;
+    line-height: 1.4;
+}
+
+p {
+    line-height: 1.8;
 }
 
 button {
   font-family: "Press Start 2P", system-ui;
+  font-size: 0.75rem;
   font-weight: 400;
   font-style: normal;
 }
@@ -40,6 +48,7 @@ button {
 /* Centers main page titles */
 .pageTitle{
     text-align: center;
+    text-shadow: 2px 2px 0 #222;
 }
 
 
@@ -56,6 +65,7 @@ button {
     border-radius: 60px;
     height: auto;
     outline: 5px solid #222;
+    box-shadow: 0 8px 0 #222;
     box-sizing: border-box;
     overflow: hidden;
 }
@@ -71,8 +81,9 @@ img.site-logo {
     border: 15px solid #ff2c2c;
     border-radius: 100px;
     outline: 5px solid #222;
+    box-shadow: 0 6px 0 #222;
     background-color: #84dbf0;
-
+    image-rendering: pixelated;
 }
 
 /* ==========================================================================
@@ -89,6 +100,7 @@ img.site-logo {
     border-radius: 60px;
     justify-content: center;
     background-color: #222;
+    box-shadow: 0 4px 0 #222;
 }
 
 /* Hidden by default on desktop, used for mobile view */
@@ -103,6 +115,7 @@ img.site-logo {
     border-radius: 60px;
     align-items: center;
     background-color: #84dbf0;
+    transition: background-color 0.12s ease, transform 0.12s ease;
 }
 
 /* Hover effect for desktop navigation links */
@@ -113,29 +126,32 @@ img.site-logo {
   color: rgb(37, 36, 36);
 }
 
+.nav_list:active {
+    transform: translateY(2px);
+}
+
+/* Active / current page nav pill */
+.nav_list.activePage,
+.nav_list.activePage:hover {
+    background-color: #2b9fd9;
+    border-color: #222;
+}
+
 /* Styling for text links inside the navigation bar */
 .nav_link{
 
     display: flex;
     color: #222;
+    font-size: 0.75rem;
     text-align: center;
     padding: 14px 31px;
     text-decoration: none;
 }
 
-/* .currentPage{
-    display: flex;
-
-    border: 1px solid #222;
-
-    border-radius: 60px;
-
-    align-items: center;
-
-    background-color: #84dbf0;
-
-    outline: -5px solid #ff2c2c;
-} */
+.nav_list.activePage .nav_link,
+.nav_list_mobile.activePage .nav_link {
+    color: #111;
+}
 
 /* ==========================================================================
    Random Pokemon
@@ -158,8 +174,11 @@ img.site-logo {
     border-radius: 60px;
     align-items: center;
     background-color: #84dbf0;
+    color: #222;
+    font-size: 0.75rem;
     text-decoration: none;
     justify-content: center;
+    box-shadow: 0 4px 0 #222;
 }
 
 :hover.randomPokemonButton{
@@ -181,7 +200,7 @@ img.site-logo {
     border-radius: 60px;
     justify-content: center;
     background-color: #222;
-
+    box-shadow: 0 4px 0 #222;
 }
 
 .pokemonFilterItems{
@@ -190,6 +209,7 @@ img.site-logo {
     border-radius: 60px;
     align-items: center;
     background-color: #84dbf0;
+    transition: background-color 0.12s ease;
 }
 
 :hover.pokemonFilterItems{
@@ -199,6 +219,7 @@ img.site-logo {
 .genLoad{
     display: flex;
     color: #222;
+    font-size: 0.75rem;
     text-align: center;
     padding: 14px 31px;
     text-decoration: none;
@@ -215,14 +236,19 @@ img.site-logo {
     padding: 0px;
     justify-content: center;
     text-align: center;
+    gap: 8px;
 }
 
 /* Dimensions for individual Pokémon images on the homepage grid */
 .pokemonImage{
     width: 150px;
     height: 150px;
-    
-    
+    image-rendering: pixelated;
+    transition: transform 0.12s ease;
+}
+
+.pokemonImage:hover {
+    transform: translateY(-4px);
 }
 
 /* Button to load more pokemon onto the homepage */
@@ -232,14 +258,18 @@ img.site-logo {
     justify-content: center;
     border: 10px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
     margin-left: 300px;
     margin-right: 300px;
     padding: 10px;
+    background-color: #84dbf0;
+    box-shadow: 0 5px 0 #222;
 }
 
 /* adds a white border when hovering over button */
 :hover.loadPkm{
     outline: 5px solid #ffffff;
+    background-color: #65cbe4;
     cursor: pointer;
 }
 
@@ -254,12 +284,20 @@ img.site-logo {
     padding: 15px;
     border: 5px solid #222;
     border-radius: 60px;
-
+    font-size: 0.75rem;
+    background-color: #84dbf0;
+    box-shadow: 0 4px 0 #222;
+    transition: background-color 0.12s ease, transform 0.12s ease;
 }
 
 :hover.randomizePokemonButton{
     cursor: pointer;
+    background-color: #65cbe4;
     outline: #ffffff solid 5px;
+}
+
+.randomizePokemonButton:active {
+    transform: translateY(2px);
 }
 
 /* search dropdown sytle */
@@ -313,8 +351,10 @@ img.site-logo {
     padding: 15px;
     border: 5px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
     cursor: pointer;
     background-color: #84dbf0;
+    box-shadow: 0 4px 0 #222;
 }
    /* Sizing for Pokemon Images on Template stat pages */
 .pokemonTemplateImage{
@@ -323,6 +363,7 @@ img.site-logo {
     height: 250px;
     justify-content: center;
     align-items: center;
+    image-rendering: pixelated;
 }
 #popupText {
     display: flexbox;
@@ -355,9 +396,10 @@ img.site-logo {
     margin-right: 45px;
     border: 5px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
     padding: 15px;
     cursor: pointer;
-    
+    box-shadow: 0 4px 0 #222;
 }
 
 :hover#prevPokemon{
@@ -368,9 +410,10 @@ img.site-logo {
     margin-left: 45px;
     border: 5px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
     padding: 15px;
     cursor: pointer;
-  
+    box-shadow: 0 4px 0 #222;
 }
 
 :hover#nextPokemon{
@@ -409,9 +452,12 @@ img.site-logo {
 
 /* Outer border container for battle windows and dialogs */
 .BattleWindowContainer{
+    background-color: #f4f8fa;
     border: 5px solid #222;
+    border-radius: 16px;
     padding: 15px;
     list-style-type: none;
+    box-shadow: 0 4px 0 #222;
     box-sizing: border-box;
 }
 
@@ -421,13 +467,17 @@ img.site-logo {
     padding: 8px 10px;
     border: 4px solid #222;
     border-radius: 60px;
-    font-size: 0.7rem;
+    background-color: #e9f6fb;
+    font-size: 0.75rem;
     white-space: nowrap;
+    box-shadow: 0 3px 0 #222;
+    transition: transform 0.1s ease, background-color 0.1s ease;
 }
 
 /* Hover highlight effect for active battle moves */
 .ActiveMoveA:hover, .ActiveMoveE:hover{
     outline: 5px solid #ffffff;
+    background-color: #cfeaf5;
     cursor: pointer;
 }
 
@@ -437,13 +487,20 @@ img.site-logo {
     padding: 8px 10px;
     border: 4px solid #222;
     border-radius: 60px;
+    background-color: #ffe3e3;
     outline: 5px solid #ff2c2c;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     white-space: nowrap;
 }
 
 :hover.selectedMove{
     cursor: default;
+}
+
+#HPRemaining{
+    display: flex;
+    list-style-type: none;
+    flex-direction:row;
 }
 
 /* Main action button used to trigger turn execution */
@@ -454,8 +511,14 @@ img.site-logo {
     padding: 10px;
     border: 5px solid #222;
     border-radius:60px;
+    background-color: #ff2c2c;
+    color: #fff;
+    text-shadow: 1px 1px 0 #222;
+    font-size: 0.75rem;
     margin-left: 250px;
     margin-right: 250px;
+    box-shadow: 0 5px 0 #222;
+    transition: transform 0.1s ease;
 }
 
 /* Hover state styling for the turn trigger button */
@@ -463,6 +526,11 @@ img.site-logo {
     display:flex;
     outline: 5px solid #ffffff;
     cursor: pointer;
+}
+
+#startTurn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #222;
 }
 
 /* ==========================================================================
@@ -476,6 +544,7 @@ img.site-logo {
     display: inline-block;
     z-index: 1;
     list-style-type: none;
+    image-rendering: pixelated;
 }
 
 /* Sizing for layered Pokémon sprites */
@@ -484,6 +553,7 @@ img.site-logo {
     height: 45px;
     z-index: 2;
     list-style-type: none;
+    image-rendering: pixelated;
 }
 
 /* Larger custom sizing for active ally and enemy combat sprites */
@@ -493,6 +563,7 @@ img.site-logo {
     object-fit: contain;
     justify-content: center;
     list-style-type: none;
+    image-rendering: pixelated;
 }
 
 /* Alignment wrapper for the ally player sprite side */
@@ -562,12 +633,14 @@ img.site-logo {
 }
 .entry img, .activeEntry img, #ActiveSpriteA img, #ActiveSpriteE img {
     grid-area: overlay;
+    image-rendering: pixelated;
 }
 
 .activePokemon {
     width: 150px;
     height: 150px;
     object-fit: contain;
+    image-rendering: pixelated;
 }
 
 /* Container wrapper for the user's selected Pokémon team list */
@@ -579,8 +652,8 @@ img.site-logo {
     list-style-type: none;
     flex-wrap: wrap;
     display: inline-flex;
-    border: 2px solid #222;
-
+    border: 3px solid #222;
+    box-shadow: 0 3px 0 #222;
 }
 
 /* Pokeball button style inside team slots */
@@ -610,6 +683,7 @@ img.site-logo {
     display: inline-flex;
     padding: 0px;
     list-style-type: none;
+    image-rendering: pixelated;
 }
 
 #editBox, #enemyeditBox {
@@ -654,8 +728,10 @@ img.site-logo {
 /* Popup container box styling */
 #selectionBox, #pokeEntrySelectionBox, #enemypokeEntrySelectionBox{
     border: 5px solid #222;
+    border-radius: 16px;
     padding: 15px;
     list-style-type: none;
+    box-shadow: 0 5px 0 #222;
 }
 
 /* end of popup CSS */
@@ -777,6 +853,10 @@ img.site-logo {
     margin-bottom: 5px;
 }
 
+.nav_list_mobile.activePage {
+    background-color: #2b9fd9;
+}
+
 /* Spacing and layout rules for mobile navigation links */
 .nav_link{
     padding: 20px;
@@ -877,7 +957,8 @@ img.site-logo {
     margin: 4px 4px 0 0;
     border-radius: 999px;
     border: 3px solid #222;
-    font-size: 0.7rem;
+    box-shadow: 0 2px 0 #222;
+    font-size: 0.75rem;
     color: #fff;
 }
 .abilityPill { background: #fff; color: #222; }
@@ -907,7 +988,7 @@ img.site-logo {
     align-items: center;
     gap: 8px;
     margin: 8px 0;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
 }
 /* Tracking bar which shows the total statisitc value of the poken */
 .statTrack {
@@ -921,7 +1002,7 @@ img.site-logo {
     height: 100%;
     background: #ff2d2d;
 }
-.statTotal { font-size: 0.7rem; }
+.statTotal { font-size: 0.75rem; }
 
 /* Feedback page submit button */
 .feedbackSubmit {
@@ -930,7 +1011,7 @@ img.site-logo {
     padding: 16px 28px; 
 
     font-family: "Press Start 2P", system-ui;
-    font-size: 11px;
+    font-size: 0.75rem;
     line-height: 1.7;
 
     color: #222;
@@ -957,7 +1038,7 @@ img.site-logo {
     .feedbackSubmit {
         max-width: 100%;
         padding: 14px 18px;
-        font-size: 9px;
+        font-size: 0.65rem;
     }
 }
 
@@ -997,6 +1078,10 @@ img.site-logo {
         box-sizing: border-box;
     }
 
+    .nav_list.activePage {
+        background-color: #2b9fd9;
+    }
+
     /* Button text */
     .nav_link,
     .genLoad {
@@ -1006,7 +1091,7 @@ img.site-logo {
         align-items: center;
         text-align: center;
         padding: 14px 6px;
-        font-size: clamp(10px, 1.1vw, 14px);
+        font-size: 0.75rem;
         white-space: nowrap;
         box-sizing: border-box;
     }
@@ -1015,6 +1100,10 @@ img.site-logo {
     .nav_list:hover,
     .pokemonFilterItems:hover {
         background-color: #65cbe4;
+    }
+
+    .nav_list.activePage:hover {
+        background-color: #2b9fd9;
     }
 }
 
@@ -1042,6 +1131,12 @@ img.site-logo {
     background-color: #fff;
     border: 4px solid #222;
     border-radius: 8px;
+    box-shadow: inset 0 2px 0 rgba(34, 34, 34, 0.15);
+}
+
+.feedbackInput:focus {
+    outline: none;
+    border-color: #ff2c2c;
 }
 
 textarea.feedbackInput {
@@ -1069,7 +1164,7 @@ textarea.feedbackInput {
     .feedbackSubmit {
         max-width: 100%;
         padding: 14px 18px;
-        font-size: 9px;
+        font-size: 0.65rem;
     }
 }
 
@@ -1084,6 +1179,7 @@ textarea.feedbackInput {
     border: 5px solid #222;
     border-radius: 16px;
     background-color: #84dbf0;
+    box-shadow: 0 6px 0 #222;
 }
 
 /* Edit box inside popup */
@@ -1125,6 +1221,7 @@ textarea.feedbackInput {
     width: 100%;
     min-width: 0;
     margin: 0;
+    accent-color: #ff2c2c;
     box-sizing: border-box;
 }
 
@@ -1142,7 +1239,7 @@ textarea.feedbackInput {
     padding: 6px 8px;
     margin-bottom: 10px;
     font-family: "Press Start 2P", system-ui;
-    font-size: 0.6rem;
+    font-size: 0.65rem;
     box-sizing: border-box;
 }
 
@@ -1161,7 +1258,7 @@ textarea.feedbackInput {
     max-width: 100%;
     padding: 6px;
     font-family: "Press Start 2P", system-ui;
-    font-size: 0.55rem;
+    font-size: 0.65rem;
     box-sizing: border-box;
 }
 
@@ -1169,10 +1266,13 @@ textarea.feedbackInput {
     .statsContainer {
         grid-template-columns: minmax(62px, auto) 30px minmax(65px, 1fr) 36px;
         column-gap: 6px;
-        font-size: 0.55rem;
+        font-size: 0.6rem;
     }
 
     .moveBox {
         grid-template-columns: 1fr;
     }
 }
+```[cite: 6, 7, 8, 9, 10]
+
+Would you like to test this in your project and see how the shadows, battle log box, and crisp sprites look on screen?

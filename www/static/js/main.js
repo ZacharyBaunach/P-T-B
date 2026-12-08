@@ -141,3 +141,27 @@ function highlight(DOMelement) {
     }
     DOMelement.classList.toggle('highlighted', true)
 }
+
+document.addEventListener("load", startingHP(),{once:true});
+
+function startingHP(){
+    const HPBar = document.getElementById('HPRemaining')
+
+    //ally health
+    const allyHealth = document.createElement('li')
+    allyHealth.setAttribute('class', `allyHealthBar`)
+    allyHealth.innerHTML = "Ally Health"
+    HPBar.appendChild(allyHealth)
+
+
+    //enemy health
+    const enemyHealth = document.createElement('li')
+    enemyHealth.setAttribute('class', `enemyHealthBar`)
+    enemyHealth.innerHTML = "Enemy Health"
+    HPBar.appendChild(enemyHealth)
+
+}
+
+function remainingHP(){
+
+}
