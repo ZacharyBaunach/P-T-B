@@ -305,7 +305,7 @@
                 //console.log(`${pokemonEEntry.selectedMoves}`)
                 for (j = 0; j < MOVE_LIMIT; j++) {
                     //check if pokemon has selected moves, else tackle
-                    if (pokemonEntry.selectedMoves) {
+                    if (pokemonEEntry.selectedMoves) {
                         pokemonEMoves[j].innerHTML = `${pokemonEEntry.selectedMoves[j]}`
                         pokemonEMoves[j].move = moveList[`${pokemonEEntry.selectedMoves[j]}`]
                         //if you only have some moves saved fills rest with tackle
@@ -486,10 +486,13 @@
                     //battle message
                     const textBox = document.querySelector('.BattleWindowContainer')
                     const text = document.createElement('p')
-                    
                     text.innerHTML = `${base.entry.name} uses ${move.innerHTML} dealing ${Math.floor(damage)} damage (${op.entry.currentHP} HP ->${op.entry.currentHP-damage} HP)`
                     textBox.appendChild(text)
                 }
+                const textBox = document.querySelector('.BattleWindowContainer')
+                const text = document.createElement('p')
+                text.innerHTML = '-----'
+                textBox.appendChild(text)
 
             }
 
