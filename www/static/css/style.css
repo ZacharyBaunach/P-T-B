@@ -12,6 +12,7 @@
 /* Global body styling including max-width, center alignment, and background image setup */
 body {
     font-family: "Press Start 2P", system-ui;
+    font-size: 0.75rem;
     max-width: 1000px;
     margin: 4rem auto;
     padding: 0 1rem;
@@ -33,6 +34,7 @@ h1,h2,h3,h4,h5,h6 {
 
 button {
   font-family: "Press Start 2P", system-ui;
+  font-size: 0.75rem;
   font-weight: 400;
   font-style: normal;
 }
@@ -113,29 +115,28 @@ img.site-logo {
   color: rgb(37, 36, 36);
 }
 
+/* Active / current page nav pill */
+.nav_list.activePage,
+.nav_list.activePage:hover {
+    background-color: #2b9fd9;
+    border-color: #222;
+}
+
 /* Styling for text links inside the navigation bar */
 .nav_link{
 
     display: flex;
     color: #222;
+    font-size: 0.75rem;
     text-align: center;
     padding: 14px 31px;
     text-decoration: none;
 }
 
-/* .currentPage{
-    display: flex;
-
-    border: 1px solid #222;
-
-    border-radius: 60px;
-
-    align-items: center;
-
-    background-color: #84dbf0;
-
-    outline: -5px solid #ff2c2c;
-} */
+.nav_list.activePage .nav_link,
+.nav_list_mobile.activePage .nav_link {
+    color: #111;
+}
 
 /* ==========================================================================
    Random Pokemon
@@ -158,6 +159,8 @@ img.site-logo {
     border-radius: 60px;
     align-items: center;
     background-color: #84dbf0;
+    color: #222;
+    font-size: 0.75rem;
     text-decoration: none;
     justify-content: center;
 }
@@ -199,6 +202,7 @@ img.site-logo {
 .genLoad{
     display: flex;
     color: #222;
+    font-size: 0.75rem;
     text-align: center;
     padding: 14px 31px;
     text-decoration: none;
@@ -232,6 +236,7 @@ img.site-logo {
     justify-content: center;
     border: 10px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
     margin-left: 300px;
     margin-right: 300px;
     padding: 10px;
@@ -254,6 +259,7 @@ img.site-logo {
     padding: 15px;
     border: 5px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
 
 }
 
@@ -313,6 +319,7 @@ img.site-logo {
     padding: 15px;
     border: 5px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
     cursor: pointer;
     background-color: #84dbf0;
 }
@@ -355,6 +362,7 @@ img.site-logo {
     margin-right: 45px;
     border: 5px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
     padding: 15px;
     cursor: pointer;
     
@@ -368,6 +376,7 @@ img.site-logo {
     margin-left: 45px;
     border: 5px solid #222;
     border-radius: 60px;
+    font-size: 0.75rem;
     padding: 15px;
     cursor: pointer;
   
@@ -421,7 +430,7 @@ img.site-logo {
     padding: 8px 10px;
     border: 4px solid #222;
     border-radius: 60px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     white-space: nowrap;
 }
 
@@ -438,7 +447,7 @@ img.site-logo {
     border: 4px solid #222;
     border-radius: 60px;
     outline: 5px solid #ff2c2c;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     white-space: nowrap;
 }
 
@@ -454,6 +463,7 @@ img.site-logo {
     padding: 10px;
     border: 5px solid #222;
     border-radius:60px;
+    font-size: 0.75rem;
     margin-left: 250px;
     margin-right: 250px;
 }
@@ -777,6 +787,10 @@ img.site-logo {
     margin-bottom: 5px;
 }
 
+.nav_list_mobile.activePage {
+    background-color: #2b9fd9;
+}
+
 /* Spacing and layout rules for mobile navigation links */
 .nav_link{
     padding: 20px;
@@ -877,7 +891,7 @@ img.site-logo {
     margin: 4px 4px 0 0;
     border-radius: 999px;
     border: 3px solid #222;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: #fff;
 }
 .abilityPill { background: #fff; color: #222; }
@@ -907,7 +921,7 @@ img.site-logo {
     align-items: center;
     gap: 8px;
     margin: 8px 0;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
 }
 /* Tracking bar which shows the total statisitc value of the poken */
 .statTrack {
@@ -921,7 +935,7 @@ img.site-logo {
     height: 100%;
     background: #ff2d2d;
 }
-.statTotal { font-size: 0.7rem; }
+.statTotal { font-size: 0.75rem; }
 
 /* Feedback page submit button */
 .feedbackSubmit {
@@ -930,7 +944,7 @@ img.site-logo {
     padding: 16px 28px; 
 
     font-family: "Press Start 2P", system-ui;
-    font-size: 11px;
+    font-size: 0.75rem;
     line-height: 1.7;
 
     color: #222;
@@ -957,7 +971,7 @@ img.site-logo {
     .feedbackSubmit {
         max-width: 100%;
         padding: 14px 18px;
-        font-size: 9px;
+        font-size: 0.65rem;
     }
 }
 
@@ -997,6 +1011,10 @@ img.site-logo {
         box-sizing: border-box;
     }
 
+    .nav_list.activePage {
+        background-color: #2b9fd9;
+    }
+
     /* Button text */
     .nav_link,
     .genLoad {
@@ -1006,7 +1024,7 @@ img.site-logo {
         align-items: center;
         text-align: center;
         padding: 14px 6px;
-        font-size: clamp(10px, 1.1vw, 14px);
+        font-size: 0.75rem;
         white-space: nowrap;
         box-sizing: border-box;
     }
@@ -1015,6 +1033,10 @@ img.site-logo {
     .nav_list:hover,
     .pokemonFilterItems:hover {
         background-color: #65cbe4;
+    }
+
+    .nav_list.activePage:hover {
+        background-color: #2b9fd9;
     }
 }
 
@@ -1069,7 +1091,7 @@ textarea.feedbackInput {
     .feedbackSubmit {
         max-width: 100%;
         padding: 14px 18px;
-        font-size: 9px;
+        font-size: 0.65rem;
     }
 }
 
@@ -1142,7 +1164,7 @@ textarea.feedbackInput {
     padding: 6px 8px;
     margin-bottom: 10px;
     font-family: "Press Start 2P", system-ui;
-    font-size: 0.6rem;
+    font-size: 0.65rem;
     box-sizing: border-box;
 }
 
@@ -1161,7 +1183,7 @@ textarea.feedbackInput {
     max-width: 100%;
     padding: 6px;
     font-family: "Press Start 2P", system-ui;
-    font-size: 0.55rem;
+    font-size: 0.65rem;
     box-sizing: border-box;
 }
 
@@ -1169,7 +1191,7 @@ textarea.feedbackInput {
     .statsContainer {
         grid-template-columns: minmax(62px, auto) 30px minmax(65px, 1fr) 36px;
         column-gap: 6px;
-        font-size: 0.55rem;
+        font-size: 0.6rem;
     }
 
     .moveBox {
