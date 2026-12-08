@@ -409,6 +409,8 @@
 
                 //resolving moves
                 try {
+                    activePokemon.entry.invulFlag = false
+                    activeEPokemon.entry.invulFlag = false
                     useMove(activePokemon, activeEPokemon)
                 } catch (error) {
                     console.log('Move error', error)
