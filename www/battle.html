@@ -486,8 +486,15 @@
                     //battle message
                     const textBox = document.querySelector('.BattleWindowContainer')
                     const text = document.createElement('p')
+                    if (op.entry.currentHP-damage <= 0) {
+                        text.innerHTML = `${base.entry.name} uses ${move.innerHTML} knocking ${op.entry.name} out`
+                    } else {
                     text.innerHTML = `${base.entry.name} uses ${move.innerHTML} dealing ${Math.floor(damage)} damage (${op.entry.currentHP} HP ->${op.entry.currentHP-damage} HP)`
+                    }
                     textBox.appendChild(text)
+
+                    //update health
+                    op.entry.currentHP = op.entry.currentHP - damage
                 }
                 const textBox = document.querySelector('.BattleWindowContainer')
                 const text = document.createElement('p')
