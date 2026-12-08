@@ -446,6 +446,12 @@ img.site-logo {
     cursor: default;
 }
 
+#HPRemaining{
+    display: flex;
+    list-style-type: none;
+    flex-direction:row;
+}
+
 /* Main action button used to trigger turn execution */
 #startTurn{
     display:flex;
