@@ -703,11 +703,16 @@
                 editBox.innerHTML = '';
                 console.log(editBox)
 
-                //text stat box
+                const name_EV_container = document.createElement('div')
+                name_EV_container.setAttribute('class', 'name_EV_container')
+
+
+                //name text box
                 console.log('progress1')
                 const textbox = document.createElement("div");
                 textbox.setAttribute('class','pokeDisplayStats');
                 textbox.innerHTML = `${pokemonEntry.name}`;
+
 
                 //creates the ability selection
                 console.log('progress1.5')
@@ -763,7 +768,21 @@
                             const possibleMove = document.createElement('option');
                             possibleMove.setAttribute('class', `${pokemonEntry.moves[j]}`);
                             possibleMove.setAttribute('value', `${pokemonEntry.moves[j]}`);
-                            possibleMove.innerHTML = `${pokemonEntry.moves[j]}`;
+                            possibleMove.innerHTML = `${pokemonEntry.moves[j]}`
+
+                            //move INFO added to option
+                            const moveInfoBox = document.createElement('div')
+                            console.log('name: ', pokemonEntry.moves[j], moveList[pokemonEntry.moves[j]])
+                            for (const [key,value] of Object.entries(moveList[pokemonEntry.moves[j]])) {
+                                if (value == null) {
+                                    continue
+                                }
+                                const moveInfo = document.createElement('span')
+                                moveInfo.innerHTML = ` ${key}:${value} `
+                                moveInfoBox.appendChild(moveInfo)
+                            }
+                            possibleMove.appendChild(moveInfoBox)
+                            //choses saved move from session storage
                             if (savedMove && `${pokemonEntry.moves[j]}` === savedMove) {
                                 possibleMove.selected = true;
                             }
@@ -826,6 +845,7 @@
                     statSliderContainer.appendChild(statSlider);
                 };
 
+
                 //final stats text values
                 const statTrueValueContainer = document.createElement("div");
                 statTrueValueContainer.setAttribute('class',"statTrueValueContainer");
@@ -857,9 +877,20 @@
                 statBox.appendChild(statTrueValueContainer);
                 editBox.setAttribute('class', 'open');
                 editBox.appendChild(statBox);
-                editBox.appendChild(textbox);
+
+                //total EV text (interupt as query select requires DOM appended to document ^)
+                const EVtotalText = document.createElement('div');
+                EVtotalText.setAttribute('class','EVtotalLeft');
+                const statsTotal = editBox.querySelector('.statSliderContainer').children;
+                EVtotalText.innerHTML = `EVs Left: ${510-Math.sumPrecise(Array.from(statsTotal).map(slider => Number(slider.value)))}`;
+                
+                name_EV_container.appendChild(textbox);
+                name_EV_container.appendChild(EVtotalText);
+                editBox.appendChild(name_EV_container);
                 editBox.appendChild(abilityBox);
                 editBox.appendChild(moveBox);
+
+
                 } catch (error) {
                     console.log(error)
                 };
@@ -877,7 +908,7 @@
                     const loc = document.querySelector('#enemypokemonPopup');
                     pokemonMoves = loc.querySelectorAll('.move');
                 }
-                console.log(pokemonMoves);
+                //console.log(pokemonMoves);
                 for (menu of pokemonMoves) {
                     console.log(menu);
                     selectedMoves.push(menu.value);
@@ -929,6 +960,10 @@
                     statValue = Number(stat.value)
                 }
                 console.log('EV count: ', EVtotal_minus_stat)
+
+                //update total EVs left on editBox
+                const EVsLeft = loc.querySelector('.EVtotalLeft')
+                EVsLeft.innerHTML = `EVs Left: ${510 - (EVtotal_minus_stat + statValue)}`
 
                 const statloc = loc.querySelector(`#${stat.id}_Value`);
                 console.log(statloc)

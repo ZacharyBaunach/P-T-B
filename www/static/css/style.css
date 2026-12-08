@@ -1226,10 +1226,21 @@ textarea.feedbackInput {
 }
 
 /* Pokemon name & ability */
+.name_EV_container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-right: 120px;
+}
 .pokeDisplayStats {
     font-size: 0.85rem;
     margin-bottom: 8px;
     color: #222;
+    max-width: min-content;
+    margin-right: 20px;
+}
+.EVtotalLeft{
+    max-width: fit-content;
 }
 
 .selectAbilityBox,
@@ -1273,6 +1284,6 @@ textarea.feedbackInput {
         grid-template-columns: 1fr;
     }
 }
-```[cite: 6, 7, 8, 9, 10]
+/* ```[cite: 6, 7, 8, 9, 10]
 
-Would you like to test this in your project and see how the shadows, battle log box, and crisp sprites look on screen?
+Would you like to test this in your project and see how the shadows, battle log box, and crisp sprites look on screen? */
