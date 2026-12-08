@@ -110,6 +110,8 @@
             let index = 0
 
             async function pageLoad() {
+                await getPokeMoves();
+                await getMoves();
                 await loadTeam();
                 activePokemonMoves();
                 displayHealth();
@@ -185,7 +187,7 @@
 
                 //unhighlights selected pokemon
                 try {
-                    const activePokemon = document.querySelector('#ActiveSpriteA');
+                    const activePokemon = document.querySelector('#ActiveSpriteA').childNodes[3];
                     activePokemon.classList.toggle('highlight', false)
                     const selectedPokemon = document.querySelector(`.entryA.activeEntry`);
                     selectedPokemon.classList.toggle('activeEntry', false)
@@ -211,7 +213,7 @@
 
                 //unhighlights selected pokemon
                 try {
-                    const activePokemon = document.querySelector('#ActiveSpriteE');
+                    const activePokemon = document.querySelector('#ActiveSpriteE').childNodes[3];
                     activePokemon.classList.toggle('highlight', false)
                     const selectedPokemon = document.querySelector(`.entryE.activeEntry`);
                     selectedPokemon.classList.toggle('activeEntry');
@@ -279,7 +281,20 @@
                 const pokemonEntry = activePokemon.entry
                 const pokemonMoves = document.querySelectorAll('.ActiveMoveA')
                 for (i = 0; i < MOVE_LIMIT; i++) {
-                    pokemonMoves[i].innerHTML = `${pokemonEntry.selectedMoves[i]}`
+                    //check if pokemon has selected moves, else tackle
+                    if (pokemonEntry.selectedMoves) {
+                        pokemonMoves[i].innerHTML = `${pokemonEntry.selectedMoves[i]}`
+                        pokemonMoves[i].move = moveList[`${pokemonEntry.selectedMoves[i]}`]
+                        //if you only have some moves saved fills rest with tackle
+                        if (`${pokemonEntry.selectedMoves[i]}` == '') {
+                            pokemonMoves[i].innerHTML = 'tackle'
+                            pokemonMoves[i].move = moveList['tackle']
+                        }
+                    } else {
+                        //if no moves have been selected to create .selected moves fill all with tackle
+                        pokemonMoves[i].innerHTML = 'tackle'
+                        pokemonMoves[i].move = moveList['tackle']
+                    }
                 }
 
                 //does the same for enemy active pokemon and extracts pokemon entry
@@ -361,55 +376,99 @@
                 //enemy team
                 const enemyTeamloc = document.querySelector('.PSpriteE')
                 
-                //swaping main team
+                //testing if player swap
                 try {
+                    swapPokemon(playerTeamloc, activePokemon)
+                } catch (error) {
+                    console.log('not swaping player team')//, error)
+                }
+
+                //testing for enemy swap
+                try {
+                    swapPokemon(enemyTeamloc, activeEPokemon)
+                } catch (error) {
+                    console.log('not swaping enemy team')//, error)
+                }
+
+                //resolving moves
+                try {
+                    useMove(activePokemon, activeEPokemon)
+                } catch (error) {
+                    console.log('Move error', error)
+                }
+
+            }
+
+            function swapPokemon(DOM, pokemonEntry) {
+                //swaping main team
+                    
                     //determine if team swap
-                    const selectedPokemon = playerTeamloc.querySelector('.activeEntry').children[0];
-                    console.log(selectedPokemon);
-                    console.log(selectedPokemon.entry);
+                    const selectedPokemon = DOM.querySelector('.activeEntry').children[0];
+                    //console.log(selectedPokemon);
+                    //console.log(selectedPokemon.entry);
 
                     //console.log(activePokemon, selectedPokemon)
 
                     //peel entries
-                    const temp = activePokemon.entry
+                    const temp = pokemonEntry.entry
 
                     //apply new entries to DOM nodes
-                    activePokemon.entry = selectedPokemon.entry
+                    pokemonEntry.entry = selectedPokemon.entry
                     selectedPokemon.entry = temp
 
                     // update DOM elements nodes with new img
-                    activePokemon.setAttribute('src',`static/img/pokemon_collection/${activePokemon.entry.name}.webp`)
+                    pokemonEntry.setAttribute('src',`static/img/pokemon_collection/${pokemonEntry.entry.name}.webp`)
                     selectedPokemon.setAttribute('src',`static/img/pokemon_collection/${selectedPokemon.entry.name}.webp`)
 
                     activePokemonMoves();
-                } catch (error) {
-                    console.log('not swaping team')//, error)
-                };
+            }
 
-                //swaping enemy team
-                try {
-                    //determine if team swap
-                    const selectedEPokemon = enemyTeamloc.querySelector('.activeEntry').children[0];
-                    console.log(selectedEPokemon);
-                    console.log(selectedEPokemon.entry);
-
-                    //console.log(activePokemon, selectedPokemon)
-
-                    //peel entries
-                    const temp = activeEPokemon.entry
-
-                    //apply new entries to DOM nodes
-                    activeEPokemon.entry = selectedEPokemon.entry
-                    selectedEPokemon.entry = temp
-
-                    // update DOM elements nodes with new img
-                    activeEPokemon.setAttribute('src',`static/img/pokemon_collection/${activeEPokemon.entry.name}.webp`)
-                    selectedEPokemon.setAttribute('src',`static/img/pokemon_collection/${selectedEPokemon.entry.name}.webp`)
-
-                    activePokemonMoves();
-                } catch (error) {
-                    console.log('not swaping enemy team')//, error)
-                };
+            //resolves moves in one function due to speed/priority determining order.
+            function useMove(pokemonEntry, opponentEntry) {
+                console.log('entries: ', pokemonEntry, opponentEntry)
+                //grabs top dom
+                const battleContainer = document.querySelector('.BattleContainer')
+                //speed comparison
+                const speeds = {'pokeA' : Math.floor(statCalc(+pokemonEntry.entry.baseStats.spe,undefined,+pokemonEntry.entry.activeStats.spe,undefined)),
+                               'pokeE' : Math.floor(statCalc(+opponentEntry.entry.baseStats.spe,undefined,+opponentEntry.entry.activeStats.spe,undefined))}
+                const sortedSpeeds = Object.entries(speeds).sort((a, b) => b[1] - a[1]);
+                //grab selected moves if possible
+                const selectedMoves = document.querySelectorAll('.selectedMove')
+                console.log(selectedMoves)
+                for (move of selectedMoves) {
+                    console.log(move)
+                    //check if Player or Enemy move
+                    let base = ''
+                    let op = ''
+                    console.log('classList: ', move.classList)
+                    if (move.classList.contains('ActiveMoveA')) {
+                        base = pokemonEntry
+                        op = opponentEntry
+                    } else {
+                        base = opponentEntry
+                        op = pokemonEntry
+                    }
+                    //check if move will use atk/def or spa/spd for calc
+                    let attStat = 0
+                    let defStat = 0
+                    if (move.move.category == 'Physical') {
+                        attStat =  Math.floor(statCalc(+base.entry.baseStats.atk,undefined,+base.entry.activeStats.atk,undefined))
+                        defStat =  Math.floor(statCalc(+op.entry.baseStats.def,undefined,+op.entry.activeStats.def,undefined))
+                    } else {
+                        attStat =  Math.floor(statCalc(+base.entry.baseStats.spa,undefined,+base.entry.activeStats.spa,undefined))
+                        defStat =  Math.floor(statCalc(+op.entry.baseStats.spd,undefined,+op.entry.activeStats.spd,undefined))
+                    }
+                    console.log('atk: ', attStat)
+                    console.log('def: ', defStat)
+                    //check move if STAB (Same Type Attack Bonus)
+                    let STAB = 1
+                    const type = base.entry.types
+                    if ((type.map(str => str.toLowerCase())).includes(move.move.type)) {
+                        STAB = 1.5
+                    }
+                    const damage = damageCalc(move.move.base_power, attStat, defStat, STAB)
+                    console.log(damage)
+                }
 
             }
 

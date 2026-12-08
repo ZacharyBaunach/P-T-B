@@ -17,7 +17,7 @@ let pokeMoves = [];
 document.addEventListener('DOMContentLoaded', function() {
     console.log("Loaded page");
     pageLoad();
-    findRandPKM()
+    findRandPKM();
 });
 
 document.addEventListener("load", findRandPKM(randomPokemon),{once:true});
@@ -35,6 +35,26 @@ document.addEventListener("load", findRandPKM(randomPokemon),{once:true});
             randPkmButton.innerHTML = "See a Random Pokemon"
             randPkmList.appendChild(randPkmButton)
         }
+
+// Asynchronous function to fetch Pokedex data from server endpoint
+async function getPokeData() {
+    // Request the /Pokedex route from Flask and store the JSON result
+    console.log('getting PokeData')
+    const promise = await fetch('/Pokedex');
+    pokeData = await promise.json();
+};
+async function getPokeMoves() {
+    // Request the /PokeMoves route from Flask and store the JSON result
+    console.log('getting Pokemon Move List')
+    const promise = await fetch('/PokeMoves');
+    pokeMoves = await promise.json();
+};
+async function getMoves() {
+    // Request the /MoveList route from Flask and store the JSON result
+    console.log('getting Move List')
+    const promise = await fetch('/MoveList');
+    moveList = await promise.json();
+};
 
 // ---- RESTORE SAVED TEAM ----
 //checks sessionStorage and loads in 'saved' team
@@ -84,6 +104,12 @@ function statCalc(baseVal, IV = 0, EV = 0, level = 50, nature = 1) {
     const actualVal = (((2*baseVal + IV + EV/4)*level)/100+5) * nature;
     return actualVal;
 };
+
+function damageCalc (power, attackStat, defStat, level = 50, STAB = 1) {
+    console.log('rand: ', (Math.random() * (1 - 0.85) + 0.85))
+    const damage = (((((2 * level) + 2) * power * (attackStat/defStat))/50)+2) * (Math.random() * (1 - 0.85) + 0.85) * STAB
+    return damage;
+}
 
 function callTeam(team) {
 

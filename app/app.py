@@ -29,6 +29,12 @@ def getPokeMoves():
             pokeMoves = json.load(file)
             return pokeMoves
 
+@app.route("/MoveList")
+def getMoves():
+    with open('db/Moves.json', 'r', encoding='utf-8') as file:
+            MoveList = json.load(file)
+            return MoveList
+
 @app.route("/Pokemon/<id>")
 def pokemonProfile(id):
 

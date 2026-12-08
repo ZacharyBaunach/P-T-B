@@ -343,21 +343,11 @@
                 await getPokeData();
                 await setPokeImages();
                 await getPokeMoves();
+                await getMoves();
                 popUpCreate();
                 console.log('loading team from session storage')
                 loadTeam();
             }
-            // Asynchronous function to fetch Pokedex data from server endpoint
-            async function getPokeData() {
-                // Request the /Pokedex route from Flask and store the JSON result
-                const promise = await fetch('/Pokedex');
-                pokeData = await promise.json();
-            };
-            async function getPokeMoves() {
-                // Request the /Pokedex route from Flask and store the JSON result
-                const promise = await fetch('/PokeMoves');
-                pokeMoves = await promise.json();
-            };
             // Asynchronous function to create set of ten template links/images for pokemon pokedex entries
             async function setPokeImages() {
                 // create pokmon templete images/call buttons
@@ -766,14 +756,17 @@
                     };
                     //for each move selection box append all possible move options
                     for (j = 0; j< pokemonEntry.moves.length; j++) {
-                        const possibleMove = document.createElement('option');
-                        possibleMove.setAttribute('class', `${pokemonEntry.moves[j]}`);
-                        possibleMove.setAttribute('value', `${pokemonEntry.moves[j]}`);
-                        possibleMove.innerHTML = `${pokemonEntry.moves[j]}`;
-                        if (savedMove && `${pokemonEntry.moves[j]}` === savedMove) {
-                            possibleMove.selected = true;
+                        console.log(pokemonEntry.moves[j])
+                        if (pokemonEntry.moves[j] in moveList) {
+                            const possibleMove = document.createElement('option');
+                            possibleMove.setAttribute('class', `${pokemonEntry.moves[j]}`);
+                            possibleMove.setAttribute('value', `${pokemonEntry.moves[j]}`);
+                            possibleMove.innerHTML = `${pokemonEntry.moves[j]}`;
+                            if (savedMove && `${pokemonEntry.moves[j]}` === savedMove) {
+                                possibleMove.selected = true;
+                            }
+                            move.appendChild(possibleMove);
                         }
-                        move.appendChild(possibleMove);
                     };
                     moveBox.appendChild(move);
                 };
