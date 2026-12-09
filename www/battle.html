@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html onload="startingHP()">
+<html>
     <head>
         <title>
             Pokemon Team Builder Battle
@@ -309,7 +309,7 @@
                 //console.log(`${pokemonEEntry.selectedMoves}`)
                 for (j = 0; j < MOVE_LIMIT; j++) {
                     //check if pokemon has selected moves, else tackle
-                    if (pokemonEEntry.selectedMoves) {
+                    if (pokemonEntry.selectedMoves) {
                         pokemonEMoves[j].innerHTML = `${pokemonEEntry.selectedMoves[j]}`
                         pokemonEMoves[j].move = moveList[`${pokemonEEntry.selectedMoves[j]}`]
                         //if you only have some moves saved fills rest with tackle
@@ -518,20 +518,27 @@
                     }
                     
                     //battle message
+<<<<<<< HEAD
+                    const textBox = document.querySelector('.BattleWindowContainer')
+                    const text = document.createElement('p')
+                    
+                    text.innerHTML = `${base.entry.name} uses ${move.innerHTML} dealing ${Math.floor(damage)} damage (${op.entry.currentHP} HP ->${op.entry.currentHP-damage} HP)`
+=======
                     if (op.entry.currentHP-damage <= 0) {
                         text.innerHTML = `${base.entry.name} uses ${move.innerHTML} knocking ${op.entry.name} out`
                     } else {
                         text.innerHTML = `${base.entry.name} uses ${move.innerHTML} dealing ${Math.floor(damage)} damage (${op.entry.name} Health: ${op.entry.currentHP} HP ->${op.entry.currentHP-damage} HP)`
                     }
+>>>>>>> 7a8377f3d2c329f5405a745cabeaee2e4d5da6dc
                     textBox.appendChild(text)
-
-                    //update health
-                    op.entry.currentHP = op.entry.currentHP - damage
                 }
+<<<<<<< HEAD
+=======
                 const textBoxEnd = document.querySelector('.BattleWindowContainer')
                 const textEnd = document.createElement('p')
                 textEnd.innerHTML = '-----'
                 textBoxEnd.appendChild(textEnd)
+>>>>>>> 7a8377f3d2c329f5405a745cabeaee2e4d5da6dc
 
             }
 
