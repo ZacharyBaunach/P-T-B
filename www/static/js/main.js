@@ -3,6 +3,7 @@ console.log("main.js loaded - edit me in www/static/js/main.js");
 //inits
 // TEAM_LIMIT = max team members, MOVE_LIMIT = max moves
 const TEAM_LIMIT = 6
+const STAT_NUMBER = 6
 const MOVE_LIMIT = 4
 const MAX_EVs = 510
 const MAx_EVs_per_move = 252

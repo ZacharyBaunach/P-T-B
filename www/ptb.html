@@ -16,6 +16,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <!-- Makes the page fit the device width (mobile friendly) -->
         <meta name="viewport" content="width=device-width">
+        <meta charset="UTF-8">
         <!-- Pixel-style font used across the site -->
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
         <!-- Font Awesome icons (used for the hamburger menu icon) -->
@@ -89,7 +90,13 @@
 
             <p>Your Team:</p>
 
-            <p class="randomizePokemonButton" onclick="randomizeTeam(ALLYTEAMLIST)">Randomize Team</p>
+            <div>
+                <p class="randomizePokemonButton" onclick="randomizeTeam(ALLYTEAMLIST)">Randomize Team</p>
+                <div id="randomChecklist">
+                    <input type ='checkbox' class='checkBoxA randomstats' checked>Random Stat Distribution?</input> 
+                    <input type ='checkbox' class='checkBoxA randomMoves' checked>Random Moves?</input>
+                </div>
+            </div>
 
             <ul class="teamContainer">
 
@@ -112,7 +119,13 @@
 
             <p>Enemy Team:</p>
 
-            <p class="randomizePokemonButton" onclick="randomizeTeam(ENEMYTEAMLIST)">Randomize Team</p>
+            <div>
+                <p class="randomizePokemonButton" onclick="randomizeTeam(ENEMYTEAMLIST)">Randomize Team</p>
+                <div id="randomChecklist">
+                    <input type ='checkbox' class='checkBoxE randomstats' checked>Random Stat Distribution?</input> 
+                    <input type ='checkbox' class='checkBoxE randomMoves' checked>Random Moves?</input>
+                </div>
+            </div>
 
             <ul class="enemyTeamContainer">
 
@@ -556,13 +569,80 @@
             //Randomizes the pokemon in either your team or enemy team
             function randomizeTeam(startingPosition){
 
+                //team checker and init
+                console.log('startingPostion', startingPosition)
+                let loc = ''
+                if (startingPosition == 1) {
+                    loc = ['A',0,6]
+                } else {
+                    loc = ['E',7,12]
+                }
+
                 const finalPosition = startingPosition+6
                 for (let i = startingPosition; i < finalPosition; i++){
                     let randomPokemon = Math.floor(Math.random()* (647-1))
                     pokeAdd(pokeData[randomPokemon], i)
+                }
 
+
+                //check if random stats selected
+                const statCheck = document.querySelectorAll(`.checkBox${loc[0]}`)[0]
+                console.log(statCheck)
+                console.log('statCheck', statCheck.checked)
+                if (statCheck.checked == true) {
+                    for (const pokemon of [...document.querySelectorAll('.entry')].slice(loc[1],loc[2])) {
+                        const statValues = genRandomArray(STAT_NUMBER, MAX_EVs, MAx_EVs_per_move);
+                        Object.entries(pokemon.entry.activeStats).forEach(([stat,value], index) => {
+                            pokemon.entry.activeStats[stat] = statValues[index]
+                            //pokemon.entry.activeStats[i] = statValues[i]
+                        });
+                    }
+                }
+
+                const DEFAULT_MOVE = 'tackle';
+                const moveCheck = document.querySelectorAll(`.checkBox${loc[0]}`)[1];
+
+                console.log('moveCheck', moveCheck.checked)
+                if (moveCheck.checked == true) {
+                    for (const pokemon of [...document.querySelectorAll('.entry')].slice(loc[1], loc[2])) {
+                        
+                        const availableMoves = pokemon.entry.moves.filter((item) => Object.hasOwn(moveList, item));                           
+                        for (let i = 0; i < MOVE_LIMIT; i++) {
+
+                            //fill in random unique moves (if not more than or equal to 4, default tackle)
+                            if (availableMoves.length > 0) {
+                                const randomIndex = Math.floor(Math.random() * availableMoves.length);
+                                pokemon.entry.selectedMoves[i] = availableMoves.splice(randomIndex, 1)[0];
+                            } else {
+                                // Runs when validMoves started empty or ran out of unique moves
+                                pokemon.entry.selectedMoves[i] = DEFAULT_MOVE;
+                            }
+
+                            //choose random ability (useless at moment)
+                            pokemon.entry.activeAbility = pokemon.entry.abilities[Math.floor(Math.random() * pokemon.entry.abilities.length)]
+                        }
+                    }
                 }
             }
+
+            function genRandomArray(number, value, cap) {
+                //init value array to be 'number' long
+                const result = new Array(number).fill(0);
+                let remaining = value;
+
+                while (remaining > 0) {
+                    // Pick a random slot
+                    const index = Math.floor(Math.random() * number);
+                    
+                    // Only add 1 if this slot hasn't hit the ceiling yet
+                    if (result[index] < cap) {
+                    result[index]++;
+                    remaining--;
+                    }
+                }
+
+                return result;
+                }
 
             // ---- SEARCH ----
             //search funtion
@@ -635,6 +715,7 @@
                     console.log('no activestats?')
                 };
 
+                //console.log('pokeImage', pokeImage)
                 baseEntry.appendChild(pokeImage)
                 popupEntry.appendChild(image(name))
 
@@ -666,10 +747,6 @@
                 } else {
                     otherDOM = document.querySelector(`#${DOMclicked.id}mirror`)
                 }
-                console.log(`#${DOMclicked.id.slice(0,-6)}`)
-                console.log(DOMclicked.id)
-                console.log()
-                console.log(otherDOM)
 
                 //toggle highlighted attribute for css styling for highlighting
                 DOMclicked.classList.toggle('highlighted')
@@ -711,7 +788,7 @@
                 console.log('progress1')
                 const textbox = document.createElement("div");
                 textbox.setAttribute('class','pokeDisplayStats');
-                textbox.innerHTML = `${pokemonEntry.name}`;
+                textbox.innerHTML = `${pokemonEntry.name} `;
 
 
                 //creates the ability selection
@@ -747,10 +824,15 @@
                 moveBox.setAttribute('class','moveBox');
 
                 //create move selection dropdown menus
-                for (i = 1; i<=MOVE_LIMIT; i++) {
+                for (let i = 1; i<=MOVE_LIMIT; i++) {
+                    const slot = document.createElement('div');
+                    slot.setAttribute('class','moveSlot');
                     const move = document.createElement('select');
-                    move.setAttribute('class', 'selectMoveBox');
                     move.setAttribute('class', 'move');
+                    //construct an overlay to disquise inner text (annoying)
+                    const cover = document.createElement('span')
+                    cover.setAttribute('class', 'cover')
+                    cover.innerHTML = `>--Choose a Move--<`
                     //generic empty option default and append to move box
                     const emptyMove = document.createElement('option');
                     emptyMove.setAttribute('value', '');
@@ -762,40 +844,56 @@
                         savedMove = pokemonEntry.selectedMoves[i-1];
                     };
                     //for each move selection box append all possible move options
-                    for (j = 0; j< pokemonEntry.moves.length; j++) {
-                        console.log(pokemonEntry.moves[j])
+                    for (let j = 0; j< pokemonEntry.moves.length; j++) {
+                        //console.log(pokemonEntry.moves[j])
                         if (pokemonEntry.moves[j] in moveList) {
                             const possibleMove = document.createElement('option');
                             possibleMove.setAttribute('class', `${pokemonEntry.moves[j]}`);
                             possibleMove.setAttribute('value', `${pokemonEntry.moves[j]}`);
-                            possibleMove.innerHTML = `${pokemonEntry.moves[j]}`
 
                             //move INFO added to option
                             const moveInfoBox = document.createElement('div')
-                            console.log('name: ', pokemonEntry.moves[j], moveList[pokemonEntry.moves[j]])
-                            for (const [key,value] of Object.entries(moveList[pokemonEntry.moves[j]])) {
-                                if (value == null) {
-                                    continue
-                                }
+                            //console.log('move: ', moveList[pokemonEntry.moves[j]])
+                            const moveInfoList = {'Name':`${pokemonEntry.moves[j]}`,'Type':'type','Power':'base_power','Accuracy':'accuracy','PP':'pp', 'Description':'effects'}
+                            for (const [info,value] of Object.entries(moveInfoList)) {
                                 const moveInfo = document.createElement('span')
-                                moveInfo.innerHTML = ` ${key}:${value} `
+                                moveInfo.setAttribute('class', `${info}`)
+                                if (moveList[pokemonEntry.moves[j]][value] == null && info != 'Name') {
+                                    if (info == 'Accuracy') {
+                                        const tempText = document.createElement('span')
+                                        tempText.innerHTML = `${info}`
+                                        moveInfo.appendChild(tempText)
+                                        moveInfo.appendChild(document.createElement('br'))
+                                        moveInfo.innerHTML += `—`
+                                    } else {
+                                    moveInfo.innerHTML = ''
+                                    }
+                                } else if (info == 'Name'){
+                                    moveInfo.innerHTML = `${pokemonEntry.moves[j]}`
+                                } else {
+                                    const tempText = document.createElement('span')
+                                    tempText.innerHTML = `${info}`
+                                    moveInfo.appendChild(tempText)
+                                    moveInfo.appendChild(document.createElement('br'))
+                                    moveInfo.innerHTML += `${moveList[pokemonEntry.moves[j]][value]}`
+                                }
                                 moveInfoBox.appendChild(moveInfo)
+                                //console.log(moveInfoBox)
                             }
                             possibleMove.appendChild(moveInfoBox)
                             //choses saved move from session storage
-                            if (savedMove && `${pokemonEntry.moves[j]}` === savedMove) {
+                            if (savedMove && `${pokemonEntry.moves[j]}` == savedMove) {
                                 possibleMove.selected = true;
                             }
                             move.appendChild(possibleMove);
                         }
                     };
-                    moveBox.appendChild(move);
+                    cover.textContent = move.value || '>--Choose a Move--<';
+
+                    slot.append(move, cover);
+                    moveBox.appendChild(slot);
                 };
-                const dropMenus = moveBox.querySelectorAll('.move');
-                console.log('moveboxes', dropMenus)
-                for (menu of dropMenus) {
-                    menu.addEventListener('change',onlyOneMove);
-                };
+                onlyOneMove(moveBox)
                 
                 //ajustable stat sliders
                 const statBox = document.createElement("div");
@@ -890,60 +988,74 @@
                 editBox.appendChild(abilityBox);
                 editBox.appendChild(moveBox);
 
+                const dropMenus = moveBox.querySelectorAll('.move');
+                for (const menu of dropMenus) {
+                menu.addEventListener('change', onlyOneMove);
+                }
+
+                onlyOneMove(moveBox)
 
                 } catch (error) {
                     console.log(error)
                 };
             };
 
-            //funtion to be attached to pokemon moves to make sure double moves are impossible and attaches values to entry
-            function onlyOneMove() {
-                console.log('onlyOneMove triggered')
-                let selectedMoves = [];
-                let pokemonMoves = '';
-                if (document.querySelector('#pokemonPopup').matches(':popover-open')) {
-                    const loc = document.querySelector('#pokemonPopup');
-                    pokemonMoves = loc.querySelectorAll('.move');
+            function onlyOneMove(containerOrEvent, skipStorage = false) {
+            console.log('onlyOneMove triggered');
+            let loc = containerOrEvent instanceof Element ? containerOrEvent : null;
+
+            if (!loc) {
+                if (document.querySelector('#pokemonPopup')?.matches(':popover-open')) {
+                    loc = document.querySelector('#pokemonPopup');
                 } else {
-                    const loc = document.querySelector('#enemypokemonPopup');
-                    pokemonMoves = loc.querySelectorAll('.move');
+                    loc = document.querySelector('#enemypokemonPopup');
                 }
-                //console.log(pokemonMoves);
-                for (menu of pokemonMoves) {
-                    console.log(menu);
-                    selectedMoves.push(menu.value);
-                };
-                console.log(selectedMoves);
-                for (move of selectedMoves) {
-                    if (move == '') {
-                        continue;
+            }
+            if (!loc) return;
+
+            const pokemonMoves = loc.querySelectorAll('.move');
+            const selectedMoves = [];
+
+            for (const menu of pokemonMoves) {
+                selectedMoves.push(menu.value);
+
+                // Sync cover overlay
+                const slot = menu.closest('.moveSlot');
+                const cover = slot ? slot.querySelector('.cover') : menu.previousElementSibling;
+                if (cover) {
+                    cover.textContent = menu.value || '>--Choose a Move--<';
+                }
+            }
+
+            for (const menu of pokemonMoves) {
+                const options = menu.querySelectorAll('option');
+                for (const opt of options) {
+                    if (opt.value !== '' && selectedMoves.includes(opt.value) && menu.value !== opt.value) {
+                        opt.disabled = true;
+                    } else {
+                        opt.disabled = false;
                     }
-                    const options = document.querySelectorAll(`option`);
-                    for (moves of options) {
-                        if (moves.value != '' && selectedMoves.includes(moves.value)) {
-                            moves.disabled = true;
-                        } else {
-                            moves.disabled = false;
-                        };
-                    };
-                };
-                console.log('onlyonemove', document.querySelectorAll('.open'))
-                const pokemonEntry = document.querySelector('.highlighted');
-                pokemonEntry.entry.selectedMoves = selectedMoves;
+                }
+            }
+            if (skipStorage) return;
 
-                updateStorage(pokemonEntry);
-                
-            };
-        
-            // Event function to be attached to pokemon abilities to attach ability to saved entry.
-            function abilityAttach(abilityDOM) {
-                const ability = abilityDOM.value;
+            const highlightedNodes = document.querySelectorAll('.highlighted');
+            let baseEntryNode = null;
 
-                //updates session storage pokemon entry's ability
-                const pokemonEntry = document.querySelector('.highlighted');
-                pokemonEntry.entry.activeAbility = ability;
-                updateStorage(pokemonEntry)
-            };
+            for (const node of highlightedNodes) {
+                if (node.entry) {
+                    node.entry.selectedMoves = selectedMoves;
+                }
+                if (!node.id.includes('mirror')) {
+                    baseEntryNode = node;
+                }
+            }
+
+            if (baseEntryNode) {
+                updateStorage(baseEntryNode);
+            }
+        }
+
         
             // Event function to be attached to statSliders to update saved EV count and reflect on actual stat values.
             function statSliderUpdate(stat) {
@@ -993,6 +1105,7 @@
                 pokemonEntry.entry.activeStats = currentStats;
                 updateStorage(pokemonEntry);
             };
+
 
         </script>
 
