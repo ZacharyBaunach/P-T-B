@@ -143,7 +143,7 @@ function highlight(DOMelement) {
     DOMelement.classList.toggle('highlighted', true)
 }
 
-document.addEventListener("load", startingHP(),{once:true});
+document.addEventListener("load", startingHP());
 
 function startingHP(){
     const HPBar = document.getElementById('HPRemaining')
